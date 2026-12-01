@@ -1855,14 +1855,86 @@
    "dex1_t": 1239.0,
    "dex2_t": 377.0,
    "source": "Suivi production et maintenance(7).txt"
+  },
+  {
+   "date": "2026-11-23",
+   "expedie_t": 2141.6,
+   "mtd_t": 59401.24,
+   "dex1_t": 730.0,
+   "dex2_t": 1411.6,
+   "source": "Suivi production et maintenance(8).txt"
+  },
+  {
+   "date": "2026-11-24",
+   "expedie_t": 3873.06,
+   "mtd_t": 63427.5,
+   "dex1_t": 1177.7,
+   "dex2_t": 2695.36,
+   "source": "Suivi production et maintenance(8).txt"
+  },
+  {
+   "date": "2026-11-25",
+   "expedie_t": 3404.02,
+   "mtd_t": 66831.52,
+   "dex1_t": 1565.0,
+   "dex2_t": 1839.02,
+   "source": "Suivi production et maintenance(8).txt"
+  },
+  {
+   "date": "2026-11-26",
+   "expedie_t": 2686.98,
+   "mtd_t": 69518.5,
+   "dex1_t": 755.0,
+   "dex2_t": 1931.98,
+   "source": "Suivi production et maintenance(8).txt"
+  },
+  {
+   "date": "2026-11-27",
+   "expedie_t": 3496.64,
+   "mtd_t": 73015.14,
+   "dex1_t": 1184.0,
+   "dex2_t": 2312.64,
+   "source": "Suivi production et maintenance(8).txt"
+  },
+  {
+   "date": "2026-11-28",
+   "expedie_t": 2677.0,
+   "mtd_t": 75692.23,
+   "dex1_t": 930.0,
+   "dex2_t": 1747.0,
+   "source": "Suivi production et maintenance(8).txt"
+  },
+  {
+   "date": "2026-11-29",
+   "expedie_t": 1320.0,
+   "mtd_t": 77012.23,
+   "dex1_t": 650.0,
+   "dex2_t": 670.0,
+   "source": "Suivi production et maintenance(8).txt"
+  },
+  {
+   "date": "2026-11-30",
+   "expedie_t": 2269.56,
+   "mtd_t": 79281.49,
+   "dex1_t": 760.46,
+   "dex2_t": 1508.1,
+   "source": "Suivi production et maintenance(8).txt"
+  },
+  {
+   "date": "2026-12-01",
+   "expedie_t": 1065.0,
+   "mtd_t": 1065.0,
+   "dex1_t": 410.0,
+   "dex2_t": 655.0,
+   "source": "Suivi production et maintenance(8).txt"
   }
  ],
  "meta": {
-  "parsed_at": "2026-11-24",
+  "parsed_at": "2026-12-01",
   "sources": [
-   "Suivi production et maintenance(7).txt",
+   "Suivi production et maintenance(8).txt",
    "Suivi commercial SC-CI(5).txt"
   ],
-  "note": "production jusqu’au 22/11/2026 ; commercial jusqu’au 31/10/2026"
+  "note": "production jusqu’au 01/12/2026 ; commercial jusqu’au 31/10/2026"
  }
 }

@@ -44317,5 +44317,398 @@
     "MIX": 3466.99
    }
   }
+ },
+ "2026-W48": {
+  "DEX 1": {
+   "Prod humide": {
+    "CPJ 42.5": 3808.6236666666687,
+    "CPJ 32.5": 4592.496000000005,
+    "MIX": 8401.119666666673
+   },
+   "Prod. Sèche": {
+    "CPJ 42.5": 3763.164752666668,
+    "CPJ 32.5": 4506.271706200005,
+    "MIX": 8269.436458866672
+   },
+   "Tps de prod. (H)": {
+    "CPJ 42.5": 48.5,
+    "CPJ 32.5": 58.083333333333336,
+    "MIX": 106.58333333333334
+   },
+   "Débit (T/h)": {
+    "CPJ 42.5": 78.52832302405503,
+    "CPJ 32.5": 79.06736298421815,
+    "MIX": 78.82207662236127
+   },
+   "CES (KWh/t)": {
+    "CPJ 42.5": 40.57878403403852,
+    "CPJ 32.5": 35.96982616063358,
+    "MIX": 38.353280608350616
+   },
+   "CS Gasoil+DDO (L/t)": {
+    "CPJ 42.5": 2.352059107157415,
+    "CPJ 32.5": 1.880286761332622,
+    "MIX": 2.094163410265071
+   },
+   "Facteur de débit (%)": {
+    "CPJ 42.5": 1.0470443069874003,
+    "CPJ 32.5": 1.054231506456242,
+    "MIX": 1.1534938042296772
+   },
+   "% K/C Sec": {
+    "CPJ 42.5": 0.5996109854790977,
+    "CPJ 32.5": 0.4840928553121395,
+    "MIX": 0.536661583290229
+   },
+   "% K/C Humide": {
+    "CPJ 42.5": 0.5927703017126654,
+    "CPJ 32.5": 0.47525746347955405,
+    "MIX": 0.5285315739064776
+   },
+   "TOTAL (T)": {
+    "TOTAL": 8401.119666666673
+   },
+   "Clinker": {
+    "MIX": 4440.257
+   },
+   "Gypse": {
+    "MIX": 423.0039999999972
+   },
+   "Granite": {
+    "MIX": 2882.1840000000075
+   },
+   "Laitier": {
+    "MIX": 655.6746666666688
+   },
+   "Gasoil": {
+    "MIX": 17593.317411191634
+   },
+   "Adj. SIKA": {
+    "MIX": 3360.447866666669
+   },
+   "expedition_par_produit": {
+    "CPJ 32.5": 4520.0,
+    "CPJ 42.5": 2624.9,
+    "CPA 42.5": 0.0,
+    "CPA 52.5": 0.0,
+    "CHF": 0.0
+   },
+   "days_count": 7,
+   "site": "SCCI1",
+   "date_debut": "2026-11-23",
+   "date_fin": "2026-11-29",
+   "date_range": "23/11 - 29/11",
+   "rapport_officiel": {
+    "source": "Rapport Hebdo SEM 48.xlsx — SCCI DEX1, point de la semaine 48 du 23 au 29/11/2026",
+    "taux_casse_pct": 0.93,
+    "ventes_detail_t": {
+     "CPJ 32,5 SAC": 4520.0,
+     "CPJ 42,5 SAC": 2524.0,
+     "CPA 42,5 SAC": 0.0,
+     "CPA 52,5 SAC": 0.0,
+     "CPJ 32,5 VRAC": 0.0,
+     "CPJ 42,5 VRAC": 100.9,
+     "CPA 42,5 VRAC": 0.0,
+     "CPA 52,5 VRAC": 0.0,
+     "CHF VRAC": 0.0
+    },
+    "ventes_sacs_t": 7044.0,
+    "ventes_vracs_t": 100.9,
+    "transfert_t": 0.0
+   },
+   "excel_detail": {
+    "prod_humide_t": {
+     "CPA 52.5": 0.0,
+     "CPJ 42.5": 3808.6236666666687,
+     "CPJ 32.5": 4592.496000000005,
+     "CHF": 0.0,
+     "MIX": 8401.119666666673
+    },
+    "prod_seche_t": {
+     "CPA 52.5": 0.0,
+     "CPJ 42.5": 3763.164752666668,
+     "CPJ 32.5": 4506.271706200005,
+     "CHF": 0.0,
+     "MIX": 8269.436458866672
+    },
+    "tps_prod_h": {
+     "CPA 52.5": 0.0,
+     "CPJ 42.5": 48.5,
+     "CPJ 32.5": 58.083333333333336,
+     "CHF": 0.0,
+     "MIX": 106.58333333333334
+    },
+    "debit_t_h": {
+     "CPA 52.5": 0.0,
+     "CPJ 42.5": 78.52832302405503,
+     "CPJ 32.5": 79.06736298421815,
+     "CHF": 0.0,
+     "MIX": 78.82207662236127
+    },
+    "ces_kwh_t": {
+     "CPA 52.5": 0.0,
+     "CPJ 42.5": 40.57878403403852,
+     "CPJ 32.5": 35.96982616063358,
+     "CHF": 0.0,
+     "MIX": 38.353280608350616
+    },
+    "cs_gasoil_ddo_l_t": {
+     "CPA 52.5": 0.0,
+     "CPJ 42.5": 2.352059107157415,
+     "CPJ 32.5": 1.880286761332622,
+     "CHF": 0.0,
+     "MIX": 2.094163410265071
+    },
+    "kc_sec": {
+     "CPA 52.5": 0.0,
+     "CPJ 42.5": 0.5996109854790977,
+     "CPJ 32.5": 0.4840928553121395,
+     "CHF": 0.0,
+     "MIX": 0.536661583290229
+    },
+    "kc_humide": {
+     "CPA 52.5": 0.0,
+     "CPJ 42.5": 0.5927703017126654,
+     "CPJ 32.5": 0.47525746347955405,
+     "CHF": 0.0,
+     "MIX": 0.5285315739064776
+    },
+    "conso_mp": {
+     "Clinker": {
+      "CPA 52.5": 0.0,
+      "CPJ 42.5": 2257.638999999999,
+      "CPJ 32.5": 2182.6180000000004,
+      "CHF": 0.0,
+      "MIX": 4440.257
+     },
+     "Gypse": {
+      "CPA 52.5": 0.0,
+      "CPJ 42.5": 190.2139999999963,
+      "CPJ 32.5": 232.79000000000087,
+      "CHF": 0.0,
+      "MIX": 423.0039999999972
+     },
+     "Granite": {
+      "CPA 52.5": 0.0,
+      "CPJ 42.5": 978.7626666666716,
+      "CPJ 32.5": 1903.421333333336,
+      "CHF": 0.0,
+      "MIX": 2882.1840000000075
+     },
+     "Pouzzolane": {
+      "CPA 52.5": 0.0,
+      "CPJ 42.5": 0.0,
+      "CPJ 32.5": 0.0,
+      "CHF": 0.0,
+      "MIX": 0.0
+     },
+     "Laitier": {
+      "CPA 52.5": 0.0,
+      "CPJ 42.5": 382.00800000000163,
+      "CPJ 32.5": 273.66666666666725,
+      "CHF": 0.0,
+      "MIX": 655.6746666666688
+     },
+     "Argile calcinee": {
+      "CPA 52.5": 0.0,
+      "CPJ 42.5": 0.0,
+      "CPJ 32.5": 0.0,
+      "CHF": 0.0,
+      "MIX": 0.0
+     },
+     "Gasoil": {
+      "CPA 52.5": 0.0,
+      "CPJ 42.5": 8958.107980918605,
+      "CPJ 32.5": 8635.20943027303,
+      "CHF": 0.0,
+      "MIX": 17593.317411191634
+     },
+     "DDO": {
+      "CPA 52.5": 0.0,
+      "CPJ 42.5": 0.0,
+      "CPJ 32.5": 0.0,
+      "CHF": 0.0,
+      "MIX": 0.0
+     },
+     "Adj. PEG": {
+      "CPA 52.5": 0.0,
+      "CPJ 42.5": 0.0,
+      "CPJ 32.5": 0.0,
+      "CHF": 0.0,
+      "MIX": 0.0
+     },
+     "Adj. SIKA": {
+      "CPA 52.5": 0.0,
+      "CPJ 42.5": 1523.4494666666674,
+      "CPJ 32.5": 1836.9984000000018,
+      "CHF": 0.0,
+      "MIX": 3360.447866666669
+     },
+     "Adj. Chryso": {
+      "CPA 52.5": 0.0,
+      "CPJ 42.5": 0.0,
+      "CPJ 32.5": 0.0,
+      "CHF": 0.0,
+      "MIX": 0.0
+     },
+     "Adj. BIOLATEX": {
+      "CPA 52.5": 0.0,
+      "CPJ 42.5": 0.0,
+      "CPJ 32.5": 0.0,
+      "CHF": 0.0,
+      "MIX": 0.0
+     }
+    }
+   },
+   "rapport_mensuel_novembre": {
+    "Prod humide": {
+     "CPJ 42.5": 14472.648666666622,
+     "CPJ 32.5": 13371.50300000003,
+     "MIX": 27844.15166666665
+    },
+    "Prod. Sèche": {
+     "CPJ 42.5": 14277.090581066625,
+     "CPJ 32.5": 13127.790253100029,
+     "MIX": 27404.88083416665
+    },
+    "Tps de prod. (H)": {
+     "CPJ 42.5": 198.58333333333334,
+     "CPJ 32.5": 175.1,
+     "MIX": 373.68333333333334
+    },
+    "Débit (T/h)": {
+     "CPJ 42.5": 72.87947293327716,
+     "CPJ 32.5": 76.36495145631085,
+     "MIX": 74.51269345702686
+    },
+    "CES (KWh/t)": {
+     "CPJ 42.5": 43.111928593176,
+     "CPJ 32.5": 37.46036658171812,
+     "MIX": 40.397898038552825
+    },
+    "CS Gasoil+DDO (L/t)": {
+     "CPJ 42.5": 2.285489927963906,
+     "CPJ 32.5": 2.141461814178711,
+     "MIX": 2.2163237928767807
+    },
+    "Facteur de débit (%)": {
+     "CPJ 42.5": 0.9717263057770288,
+     "CPJ 32.5": 1.0181993527508113,
+     "MIX": 1.0904296603467345
+    },
+    "% K/C Sec": {
+     "CPJ 42.5": 0.5970934517917513,
+     "CPJ 32.5": 0.4812681088014725,
+     "MIX": 0.5416095101548277
+    },
+    "% K/C Humide": {
+     "CPJ 42.5": 0.5893746332449724,
+     "CPJ 32.5": 0.47277654576302974,
+     "MIX": 0.533381127131963
+    },
+    "Clinker": {
+     "MIX": 14851.544999999984
+    },
+    "Gypse": {
+     "MIX": 1401.5439999999944
+    },
+    "Granite": {
+     "MIX": 9385.920000000006
+    },
+    "Laitier": {
+     "MIX": 2205.1426666666684
+    },
+    "Adj. SIKA": {
+     "MIX": 11137.66066666666
+    }
+   },
+   "faits_marquants": [
+    "23/11 : expédition 883.20 t ; production 31.89 t ; arrêts 23.55 h",
+    "23/11 — 1 • Réceptions matières : Clinker : 2388,60 t ; Gypse : 0,0 t ; Pz : 0,0 t ; Granite : 0,0 t ; Laitier :0,0 t ;Calcaire : 0,0 t 2 • 06h00-04h25 : Broyeur A à l’arrêt pour entretien hebdo + coupure d’électricité",
+    "23/11 — • 06h00-06h00 : Broyeur B à l’arrêt pour utilisation de l’interconnexion avec le site",
+    "24/11 : expédition 1177.70 t ; production 1719.58 t ; arrêts 1.23 h",
+    "24/11 — 1 • Réceptions matières : Clinker : 2290,76 t ; Gypse : 0,0 t ; Pz : 0,0 t ; Granite : 0,0 t ; Laitier :0,0 t ;Calcaire : 0,0 t 2 • 06h00-06h00 : Broyeur A en Production",
+    "24/11 — • 06h00-06h00 : Broyeur B à l’arrêt pour utilisation de l’interconnexion avec le site",
+    "25/11 : expédition 1565.00 t ; production 1850.47 t ; arrêts 0.68 h",
+    "25/11 — 1 • Réceptions matières : Clinker : 2045,60 t ; Gypse : 0,0 t ; Pz : 0,0 t ; Granite : 0,0 t ; Laitier :0,0 t ;Calcaire : 0,0 t 2 • 06h00-06h00 : Broyeur A en Production",
+    "25/11 — • 06h00-06h00 : Broyeur B à l’arrêt pour utilisation de l’interconnexion avec le site",
+    "26/11 : expédition 755.00 t ; production 1160.98 t ; arrêts 9.33 h",
+    "26/11 — 1 • Réceptions matières : Clinker : 47,60 t ; Gypse : 0 t ; Pz : 0,0 t ; Granite : 0 t ; Laitier 0,0 t ; Calcaire : 0t 2 • 17h30 à 02h00 : Broyeur A à l’arrêt pour Effacement",
+    "26/11 — • 06h00 à 06h00 : Broyeur B à l’arrêt pour Interconnexion au site 2.",
+    "27/11 : expédition 1184.00 t ; production 1876.15 t ; arrêts 0.48 h",
+    "27/11 — 1 • Réceptions matières : Clinker : 0 t ; Gypse : 0 t ; Pz : 0,0 t ; Granite : 0 t ; Laitier 0,0 t ; Calcaire : 0t 2 • 06h00 à 06h00 : Broyeur B à l’arrêt pour Interconnexion au site 2.",
+    "28/11 : expédition 930.00 t ; production 1678.63 t ; arrêts 3.13 h",
+    "28/11 — 1 • Réceptions matières : Clinker : 0 t ; Gypse : 0 t ; Pz : 0,0 t ; Granite : 430,24 t ; Laitier 0,0 t ; Calcaire : 0t 2 • 06h00 à 06h00 : Broyeur B à l’arrêt pour Interconnexion au site 2.",
+    "29/11 : expédition 650.00 t ; production 83.43 t ; arrêts 23.00 h",
+    "29/11 — 1 • Réceptions matières : Clinker : 0,0 t ; Gypse : 0,0 t ; Pz : 0,0 t ; Granite : 1425,02 t ; Laitier 0,0 t ; Calcaire : 0t 2 • 06h00 à 06h00 : Broyeur B à l’arrêt pour Interconnexion au site 2."
+   ],
+   "cibles": {},
+   "ecarts": {},
+   "qualite": {}
+  },
+  "DEX 2": {
+   "Prod humide": {
+    "CPA 52.5": 8542.38,
+    "CPJ 42.5": 3775.39,
+    "MIX": 12317.77
+   },
+   "Prod. Sèche": {},
+   "TOTAL (T)": {
+    "TOTAL": 12317.77
+   },
+   "CES (KWh/t)": {
+    "MIX": 33.13
+   },
+   "CS Gasoil+DDO (L/t)": {},
+   "Tps de prod. (H)": {
+    "MIX": 94.15
+   },
+   "Débit (T/h)": {
+    "MIX": 130.83
+   },
+   "% K/C Sec": {
+    "MIX": 0.7766
+   },
+   "% K/C Humide": {
+    "MIX": 0.7766
+   },
+   "days_count": 7,
+   "date_debut": "2026-11-23",
+   "date_fin": "2026-11-29",
+   "date_range": "23/11 - 29/11",
+   "faits_marquants": [
+    "23/11 : expédition 1411.60 t ; production 0.00 t ; arrêts 24.00 h",
+    "23/11 — 06h00-19h00 : Arrêt broyeur pour entretien hebdomadaire 1 2 19h00-06h00 : Arrêt du broyeur pour coupure CIE",
+    "24/11 : expédition 2695.36 t ; production 2216.16 t ; arrêts 6.32 h",
+    "24/11 — 06h00-08h31 : Arrêt broyeur pour bon niveau des silos 1 Plusieurs arrêts dû à un déport bande répété sur la bande 2 1621BC01 3 Réception de 4566,30T de clinker",
+    "25/11 : expédition 1839.02 t ; production 1843.84 t ; arrêts 10.32 h",
+    "25/11 — 19h02-01h30 : Arrêt broyeur pour optimisation 1 2 Plusieurs arrêts du broyeur dû à des baisses de tension 3 Réception de 2430,72T de clinker",
+    "26/11 : expédition 1931.98 t ; production 1543.20 t ; arrêts 12.20 h",
+    "26/11 — 17h58-02h17 : Arrêt broyeur pour effacement CIE 1 2 Réception de 937,68T de clinker",
+    "27/11 : expédition 2312.64 t ; production 2104.82 t ; arrêts 7.33 h",
+    "28/11 : expédition 1747.00 t ; production 3044.52 t ; arrêts 1.35 h",
+    "29/11 : expédition 670.00 t ; production 1565.23 t ; arrêts 12.33 h"
+   ],
+   "Clinker": {
+    "MIX": 4351.25
+   },
+   "Gypse": {
+    "MIX": 280.1
+   },
+   "Pouzzolane": {
+    "MIX": 971.85
+   },
+   "Granite": {
+    "MIX": 971.85
+   },
+   "Laitier": {
+    "MIX": 5603.2
+   },
+   "expedition_par_produit": {
+    "CPJ 42.5": 2120.0,
+    "CPA 42.5": 933.96,
+    "CPA 52.5": 4824.0
+   }
+  }
  }
 }
