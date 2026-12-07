@@ -2882,6 +2882,9 @@ def _login_user(username, role, label, entity="I-BID", access=""):
     st.session_state["ibid_user_label"] = label
     st.session_state["ibid_user_entity"] = entity
     st.session_state["ibid_user_access"] = access
+    # Post-connexion : ouvrir le volet Données Historiques et proposer un rapport automatique
+    st.session_state["_post_login_nav_historique"] = True
+    st.session_state["_post_login_report_prompt"] = True
 
 
 
@@ -2890,7 +2893,10 @@ def _logout_user():
         "ibid_authenticated", "ibid_username", "ibid_role", "ibid_user_label",
         "ibid_user_entity", "ibid_user_access",
         "ibid_scci_edit_unlocked", "ibid_security_key_input", "ibid_login_username",
-        "ibid_login_password", "ibid_security_key_input_widget"
+        "ibid_login_password", "ibid_security_key_input_widget",
+        "_post_login_nav_historique", "_post_login_report_prompt",
+        "_show_login_report_dialog", "_auto_comp_params", "_auto_click_comp_tab",
+        "comp_report_html", "comp_report_generated"
     ]
     for k in keys_to_clear:
         if k in st.session_state:
@@ -12242,9 +12248,104 @@ def _render_single_qc_chart(df, metric_key, metric_label, unit, norm_min=None, n
 # ENHANCED RENDER FUNCTION FOR DONNÉES HISTORIQUES
 # ============================================================
 
+@st.dialog("📊 Rapport Comparatif — Génération automatique")
+def _login_report_dialog():
+    """Prompt post-connexion : choix d'un rapport à générer automatiquement."""
+    _today = datetime.now()
+    _cy, _cm = _today.year, _today.month
+
+    # MTD = mois en cours s'il contient des données, sinon dernier mois avec données
+    def _month_has_data(_y, _m):
+        _prefix = f"{_y}-{_m:02d}-"
+        try:
+            return any(str(_k).startswith(_prefix) for _k in DAILY_DATA.keys())
+        except Exception:
+            return False
+
+    _mtd_y, _mtd_m, _mtd_fallback = _cy, _cm, False
+    if not _month_has_data(_cy, _cm):
+        _fy, _fm = _cy, _cm
+        for _ in range(24):
+            _fm -= 1
+            if _fm == 0:
+                _fm, _fy = 12, _fy - 1
+            if _month_has_data(_fy, _fm):
+                _mtd_y, _mtd_m, _mtd_fallback = _fy, _fm, True
+                break
+    if _mtd_fallback:
+        _mtd_opt_label = f"📆 MTD — {MONTHS[_mtd_m-1]} {_mtd_y} (dernier mois avec données)"
+    else:
+        _mtd_opt_label = f"📆 MTD — Mois en cours ({MONTHS[_mtd_m-1]} {_mtd_y}, au {_today.strftime('%d/%m')})"
+
+    _pm, _py = (_cm - 1, _cy) if _cm > 1 else (12, _cy - 1)
+    _q_cur = (_cm - 1) // 3 + 1
+    _lq, _lqy = (_q_cur - 1, _cy) if _q_cur > 1 else (4, _cy - 1)
+    if _cm > 6:
+        _ls, _lsy = 1, _cy
+    else:
+        _ls, _lsy = 2, _cy - 1
+    _options = {
+        _mtd_opt_label:
+            {"timeframe": "month", "year": _mtd_y, "month": _mtd_m, "monthly": True,
+             "label": f"MTD {MONTHS[_mtd_m-1]} {_mtd_y}"},
+        f"🗓️ Dernier mois complet ({MONTHS[_pm-1]} {_py})":
+            {"timeframe": "month", "year": _py, "month": _pm, "monthly": True,
+             "label": f"Mois de {MONTHS[_pm-1]} {_py}"},
+        f"📊 Dernier trimestre complet (T{_lq} {_lqy})":
+            {"timeframe": "quarter", "year": _lqy, "month": _lq,
+             "label": f"T{_lq} {_lqy}"},
+        f"📈 Dernier semestre complet (S{_ls} {_lsy})":
+            {"timeframe": "semester", "year": _lsy, "month": _ls,
+             "label": f"S{_ls} {_lsy}"},
+        f"📅 Cumul annuel YTD (Janvier → {MONTHS[_cm-1]} {_cy})":
+            {"timeframe": "year", "year": _cy, "month": None,
+             "label": f"YTD {_cy}"},
+        "🚫 Aucun rapport — accéder directement à l'application": None,
+    }
+    st.markdown("Bienvenue ! Souhaitez-vous générer automatiquement un **rapport comparatif** ?")
+    _choice = st.radio("Période du rapport", list(_options.keys()), key="_login_report_choice_radio")
+    _sel = _options.get(_choice)
+    # Pour les rapports mensuels : choix de la vue (journalière / hebdomadaire)
+    _granularity = None
+    if _sel and _sel.get("monthly"):
+        _granularity = st.radio(
+            "Vue du rapport mensuel",
+            ["journalier", "hebdomadaire"],
+            format_func=lambda x: "📋 Journalière" if x == "journalier" else "📆 Hebdomadaire",
+            key="_login_report_granularity_radio",
+            horizontal=True,
+        )
+    _bc1, _bc2 = st.columns(2)
+    with _bc1:
+        if st.button("🚀 Générer", type="primary", use_container_width=True, key="_login_report_go"):
+            _params = _options.get(_choice)
+            st.session_state["_show_login_report_dialog"] = False
+            if _params:
+                _params = dict(_params)
+                _params.pop("monthly", None)
+                if _params.get("timeframe") == "month":
+                    _params["detail"] = _granularity or "journalier"
+                    _params["label"] = f"{_params['label']} — vue {'journalière' if _params['detail'] == 'journalier' else 'hebdomadaire'}"
+                else:
+                    _params["detail"] = "mensuel"
+                st.session_state["_auto_comp_params"] = _params
+                st.session_state["_auto_click_comp_tab"] = True
+            st.rerun()
+    with _bc2:
+        if st.button("Fermer", use_container_width=True, key="_login_report_close"):
+            st.session_state["_show_login_report_dialog"] = False
+            st.rerun()
+
+
 def render_historical_data_tab(daily_data):
     """Onglet Données Historiques unifié — Journalier/Hebdo/Mensuel/Annuel + Comparatif + Collecteur."""
     
+    # Prompt post-connexion (tous profils) : proposition de rapport automatique
+    if st.session_state.pop("_post_login_report_prompt", False):
+        st.session_state["_show_login_report_dialog"] = True
+    if st.session_state.get("_show_login_report_dialog"):
+        _login_report_dialog()
+
     st.html("<div class='section-title'>📈 Données Historiques SC CI — Analyse Multi-Vues & Filtres</div>")
     
     # ═══════════════════════════════════════════════════════════════
@@ -12379,6 +12480,21 @@ def render_historical_data_tab(daily_data):
         "📋 Cartes de Contrôle Qualité"
     ])
     
+    # Auto-ouverture du sous-onglet « Rapport Comparatif » après génération post-connexion
+    if st.session_state.pop("_auto_click_comp_tab", False):
+        components.html("""<script>
+        (function(){
+          const doc = window.parent.document;
+          let tries = 0, stable = 0;
+          const iv = setInterval(() => {
+            const t = [...doc.querySelectorAll('[role="tab"]')].find(b => b.textContent.includes('Rapport Comparatif'));
+            if (t && t.getAttribute('aria-selected') !== 'true') { t.click(); stable = 0; }
+            else if (t) { stable++; }
+            if (++tries > 600 || stable > 12) { clearInterval(iv); }
+          }, 500);
+        })();
+        </script>""", height=0)
+
     with subtabs[0]:
         _render_historical_overview(selected_site, selected_product, selected_broyeur, selected_timeframe, selected_year)
     
@@ -18621,6 +18737,40 @@ def _render_annual_filtered(site, product, broyeur, timeframe, year):
 
 def _render_comparative_report_embedded(site, product, broyeur, timeframe, year):
     """Rapport comparatif intégré dans l'onglet Données Historiques."""
+
+    # ── Génération automatique post-connexion (prompt d'accueil) ──
+    _auto = st.session_state.pop("_auto_comp_params", None)
+    if _auto:
+        _tf = _auto.get("timeframe", "year")
+        st.session_state["comp_report_timeframe"] = _tf
+        if _tf == "year":
+            st.session_state["comp_report_year"] = _auto.get("year")
+        elif _tf == "semester":
+            st.session_state["comp_report_sem_year"] = _auto.get("year")
+            st.session_state["comp_report_semester"] = _auto.get("month")
+        elif _tf == "quarter":
+            st.session_state["comp_report_q_year"] = _auto.get("year")
+            st.session_state["comp_report_quarter"] = _auto.get("month")
+        else:
+            st.session_state["comp_report_month_year"] = _auto.get("year")
+            st.session_state["comp_report_month"] = _auto.get("month")
+            st.session_state["comp_report_detail_view"] = _auto.get("detail", "journalier")
+        st.session_state["comp_report_projection"] = True
+        with st.spinner(f"Génération automatique du rapport « {_auto.get('label', '')} »..."):
+            try:
+                _html_auto = generate_historical_comparison_report_tab(
+                    timeframe_type=_tf,
+                    selected_year=_auto.get("year"),
+                    selected_month=_auto.get("month"),
+                    include_projection=True,
+                    detail_view=_auto.get("detail", "mensuel"),
+                )
+                st.session_state["comp_report_html"] = _html_auto
+                st.session_state["comp_report_generated"] = True
+                st.success(f"Rapport « {_auto.get('label', '')} » généré automatiquement !")
+            except Exception as _e:
+                st.error(f"Erreur lors de la génération automatique: {_e}")
+
     st.html("<div class='section-title-light'>📊 Rapport Exécutif Comparatif — Historique vs Modèle</div>")
     
     col1, col2, col3 = st.columns([2, 2, 1])
@@ -30934,19 +31084,19 @@ def build_historical_report_html(tf_type, year, month, hist, model, comparison, 
 
     if detail_view == "hebdomadaire":
         months_list, weights, n = _get_expedition_weights(year, month, "hebdomadaire")
-        hist_m = hist["monthly_data"][0]
-        model_m = model["monthly_data"][0]
+        hist_m = (hist.get("monthly_data") or [{}])[0]
+        model_m = (model.get("monthly_data") or [{}])[0]
 
         # CA basé sur les volumes expédiés réels
-        hist_ca = [hist_m["ca_reel"]/1e9 * w for w in weights]
-        model_ca = [model_m["ca"]/1e9 * w for w in weights]
+        hist_ca = [hist_m.get("ca_reel", 0)/1e9 * w for w in weights]
+        model_ca = [model_m.get("ca", 0)/1e9 * w for w in weights]
 
         # EBITDA et marge pondérés par structure de coût
         _cost_weights = _get_cost_weights(year, month, "hebdomadaire")
         _avg_cost_factor = sum(_cost_weights.values()) / len(_cost_weights) if _cost_weights else 1.0
 
-        hist_ebitda = [hist_m["ebitda_reel"]/1e9 * w * _avg_cost_factor for w in weights]
-        model_ebitda = [model_m["ebitda"]/1e9 * w * _avg_cost_factor for w in weights]
+        hist_ebitda = [hist_m.get("ebitda_reel", 0)/1e9 * w * _avg_cost_factor for w in weights]
+        model_ebitda = [model_m.get("ebitda", 0)/1e9 * w * _avg_cost_factor for w in weights]
         hist_marge = [(hist_m.get("marge_reel") or safe_div(hist_m.get("ebitda_reel", 0), hist_m.get("ca_reel", 0), 0))*100] * n
         model_marge = [(model_m.get("marge_ebitda") or safe_div(model_m.get("ebitda", 0), model_m.get("ca", 0), 0))*100] * n
         hist_budget_ca_monthly = [hist_m.get("ca_budget", 0)/1e9 * w for w in weights]
@@ -30954,17 +31104,17 @@ def build_historical_report_html(tf_type, year, month, hist, model, comparison, 
 
     elif detail_view == "journalier":
         months_list, weights, n = _get_expedition_weights(year, month, "journalier")
-        hist_m = hist["monthly_data"][0]
-        model_m = model["monthly_data"][0]
+        hist_m = (hist.get("monthly_data") or [{}])[0]
+        model_m = (model.get("monthly_data") or [{}])[0]
 
-        hist_ca = [hist_m["ca_reel"]/1e9 * w for w in weights]
-        model_ca = [model_m["ca"]/1e9 * w for w in weights]
+        hist_ca = [hist_m.get("ca_reel", 0)/1e9 * w for w in weights]
+        model_ca = [model_m.get("ca", 0)/1e9 * w for w in weights]
 
         _cost_weights = _get_cost_weights(year, month, "journalier")
         _avg_cost_factor = sum(_cost_weights.values()) / len(_cost_weights) if _cost_weights else 1.0
 
-        hist_ebitda = [hist_m["ebitda_reel"]/1e9 * w * _avg_cost_factor for w in weights]
-        model_ebitda = [model_m["ebitda"]/1e9 * w * _avg_cost_factor for w in weights]
+        hist_ebitda = [hist_m.get("ebitda_reel", 0)/1e9 * w * _avg_cost_factor for w in weights]
+        model_ebitda = [model_m.get("ebitda", 0)/1e9 * w * _avg_cost_factor for w in weights]
         hist_marge = [(hist_m.get("marge_reel") or safe_div(hist_m.get("ebitda_reel", 0), hist_m.get("ca_reel", 0), 0))*100] * n
         model_marge = [(model_m.get("marge_ebitda") or safe_div(model_m.get("ebitda", 0), model_m.get("ca", 0), 0))*100] * n
         hist_budget_ca_monthly = [hist_m.get("ca_budget", 0)/1e9 * w for w in weights]
@@ -31322,6 +31472,10 @@ def build_historical_report_html(tf_type, year, month, hist, model, comparison, 
 
 
     elif tf_type == "month":
+        # Sécurité mois vide (aucune donnée journalière/hebdo) : _ps_series peut ne pas avoir été définie
+        if "_ps_series" not in locals():
+            def _ps_series(src, metric=None):
+                return {}
         # Production vs Expédition sur la période, selon la granularité choisie
         # (même présentation que le graphique annuel : barres groupées + budgets en pointillés)
         _bk_labels, _bk_prod, _bk_exp = [], [], []
@@ -32943,6 +33097,12 @@ _top_nav_labels = {
 _current_top = "historique" if st.session_state["active_tab_index"] == 7 else "modele"
 if _current_top not in _top_nav_options:
     _current_top = _top_nav_options[0]
+
+# Forçage post-connexion vers le volet « Données Historiques » (tous profils)
+if st.session_state.pop("_post_login_nav_historique", False):
+    if 7 in _accessible_tab_indices:
+        st.session_state["active_tab_index"] = 7
+        st.session_state["nav_top_selector_radio"] = "historique"
 
 _top_selection = st.radio(
     "",
