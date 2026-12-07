@@ -2896,7 +2896,7 @@ def _logout_user():
         "ibid_login_password", "ibid_security_key_input_widget",
         "_post_login_nav_historique", "_post_login_report_prompt",
         "_show_login_report_dialog", "_auto_comp_params", "_auto_click_comp_tab",
-        "comp_report_html", "comp_report_generated"
+        "_auto_expand_preview", "comp_report_html", "comp_report_generated"
     ]
     for k in keys_to_clear:
         if k in st.session_state:
@@ -18768,6 +18768,75 @@ def _render_comparative_report_embedded(site, product, broyeur, timeframe, year)
                 st.session_state["comp_report_html"] = _html_auto
                 st.session_state["comp_report_generated"] = True
                 st.success(f"Rapport « {_auto.get('label', '')} » généré automatiquement !")
+                # Ouverture automatique du rapport dans une fenêtre popup intégrée
+                try:
+                    _atf = _auto.get("timeframe", "year")
+                    if _atf == "month" and _auto.get("month"):
+                        _aper = f"_{MONTHS[_auto['month']-1]}"
+                    elif _atf == "semester":
+                        _aper = f"_S{_auto.get('month')}"
+                    elif _atf == "quarter":
+                        _aper = f"_T{_auto.get('month')}"
+                    else:
+                        _aper = ""
+                    _afname = f"Rapport_Comparatif_SC CI_{_auto.get('year')}{_aper}_{datetime.now().strftime('%Y%m%d')}.html"
+                    _popup_js = """<script>
+(function(){
+  var w = window.parent, doc = w.document;
+  var html = __REPORT_HTML__;
+  var fname = __REPORT_FNAME__;
+  var old = doc.getElementById('ibid-report-popup'); if (old) { old.remove(); }
+  var url = w.URL.createObjectURL(new w.Blob([html], {type: 'text/html'}));
+  var ov = doc.createElement('div');
+  ov.id = 'ibid-report-popup';
+  ov.style.cssText = 'position:fixed;inset:0;z-index:999999;background:rgba(4,10,20,0.88);display:flex;flex-direction:column;';
+  var bar = doc.createElement('div');
+  bar.style.cssText = 'display:flex;align-items:center;gap:10px;padding:10px 16px;background:linear-gradient(135deg,#0B1F3A 0%,#1E4D8F 100%);border-bottom:2px solid #F58220;flex:0 0 auto;';
+  var title = doc.createElement('span');
+  title.style.cssText = 'color:#F58220;font-weight:700;font-size:0.95rem;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;';
+  title.textContent = '📊 ' + fname;
+  bar.appendChild(title);
+  function mkBtn(label, bg) {
+    var b = doc.createElement('button');
+    b.textContent = label;
+    b.style.cssText = 'background:' + bg + ';color:#fff;border:none;border-radius:8px;padding:8px 18px;font-size:0.85rem;font-weight:600;cursor:pointer;';
+    return b;
+  }
+  var bDl = mkBtn('📄 Télécharger', '#F58220');
+  var bShare = mkBtn('🔗 Partager', '#1E4D8F');
+  var bClose = mkBtn('✖ Fermer', '#4B5563');
+  bar.appendChild(bDl); bar.appendChild(bShare); bar.appendChild(bClose);
+  var fr = doc.createElement('iframe');
+  fr.src = url;
+  fr.style.cssText = 'flex:1;border:none;background:#0a0a1a;width:100%;';
+  ov.appendChild(bar); ov.appendChild(fr);
+  doc.body.appendChild(ov);
+  function doDownload() {
+    var a = doc.createElement('a'); a.href = url; a.download = fname;
+    doc.body.appendChild(a); a.click(); a.remove();
+  }
+  bDl.onclick = function() { doDownload(); };
+  bShare.onclick = async function() {
+    try {
+      var file = new w.File([html], fname, {type: 'text/html'});
+      if (w.navigator.canShare && w.navigator.canShare({files: [file]})) {
+        await w.navigator.share({files: [file], title: fname});
+      } else if (w.navigator.share) {
+        await w.navigator.share({title: fname, text: 'Rapport Comparatif SC CI'});
+      } else {
+        doDownload();
+      }
+    } catch(e) { /* annulé ou non supporté */ }
+  };
+  bClose.onclick = function() { ov.remove(); w.URL.revokeObjectURL(url); };
+})();
+</script>"""
+                    components.html(
+                        _popup_js.replace("__REPORT_HTML__", json.dumps(_html_auto).replace("</", "<\\/"))
+                                 .replace("__REPORT_FNAME__", json.dumps(_afname)),
+                        height=0)
+                except Exception:
+                    pass
             except Exception as _e:
                 st.error(f"Erreur lors de la génération automatique: {_e}")
 
@@ -18879,7 +18948,10 @@ def _render_comparative_report_embedded(site, product, broyeur, timeframe, year)
                 st.session_state["comp_report_generated"] = False
                 st.rerun()
         
-        with st.expander("👁️ Aperçu du Rapport", expanded=False):
+        _aep_n = st.session_state.get("_auto_expand_preview", 0) or 0
+        if _aep_n > 0:
+            st.session_state["_auto_expand_preview"] = _aep_n - 1
+        with st.expander("👁️ Aperçu du Rapport", expanded=_aep_n > 0):
             if html_report and len(html_report) > 100:
                 try:
                     styled_preview = f"""<!DOCTYPE html>
