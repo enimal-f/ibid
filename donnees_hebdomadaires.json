@@ -42858,7 +42858,228 @@
  },
  "2026-W49": {
   "DEX 2": {
-   "site": "Site 2 (DEX 2)"
+   "Prod humide": {
+    "CPJ 42.5": 4030.92,
+    "CPA 52.5": 7674.69,
+    "MIX": 11705.61
+   },
+   "TOTAL (T)": {
+    "TOTAL": 11705.61
+   },
+   "Tps de prod. (H)": {
+    "CPJ 42.5": 30.38,
+    "CPA 52.5": 58.95,
+    "MIX": 89.33
+   },
+   "Débit (T/h)": {
+    "CPJ 42.5": 132.68,
+    "CPA 52.5": 130.19,
+    "MIX": 131.04
+   },
+   "CES (KWh/t)": {
+    "CPJ 42.5": 32.94,
+    "CPA 52.5": 33.31,
+    "MIX": 33.18
+   },
+   "CS Gasoil+DDO (L/t)": {},
+   "% K/C Humide": {
+    "CPJ 42.5": 0.5777,
+    "CPA 52.5": 0.8,
+    "MIX": 0.7235
+   },
+   "expedition_par_produit": {
+    "CPJ 42.5": 4520.0,
+    "CPA 42.5": 687.28,
+    "CPA 52.5": 6656.98
+   },
+   "days_count": 7,
+   "site": "SCCI2",
+   "date_debut": "2026-11-30",
+   "date_fin": "2026-12-06",
+   "date_range": "30/11 - 06/12",
+   "faits_marquants": [
+    "30/11 : expédition 1509.10 t ; production 0.00 t",
+    "30/11 — 06h00-00h00 : Arrêt broyeur pour maintenance hebdomadaire",
+    "01/12 : expédition 2962.38 t ; production 2624.38 t",
+    "01/12 — 1 00h00-05h32 : Broyeur à l’arrêt pour bon niveau des silos",
+    "02/12 : expédition 1818.62 t ; production 2728.01 t",
+    "02/12 — 1 13h17-15h59 : Broyeur à l’arrêt pour coupure CIE",
+    "03/12 : expédition 1845.00 t ; production 1188.84 t",
+    "03/12 — 10h52-11h35 : Arrêt broyeur dû à un déport sur la bande 1621BC01 2 15h01-16h00 : Coupure CIE 16h00-02h53 : Arrêt du broyeur pour bon niveau des silos ciments",
+    "04/12 : expédition 1983.00 t ; production 1807.64 t",
+    "04/12 — 10h31-11h34 : Arrêt du broyeur pour intervention sur les cellules par les électriciens 2 13h36-14h18 : Arrêt du broyeur pour variation de tension CIE",
+    "05/12 : expédition 1746.16 t ; production 2089.92 t",
+    "05/12 — 06h36-09h02 ; 11h38-14h02 : Arrêt du broyeur pour variation de tension CIE 15h30-17h32 ; 18h27-19h25 : Plusieurs arrêts successifs de broyeur dû à des défauts au démarrage du moteur",
+    "06/12 : expédition 0.00 t ; production 1266.82 t",
+    "06/12 — 1 15h28-06h00 : Arrêt du broyeur pour silos pleins"
+   ],
+   "% K/C Sec": {
+    "CPJ 42.5": 0.5777,
+    "CPA 52.5": 0.8,
+    "MIX": 0.7235
+   },
+   "Clinker": {
+    "MIX": 8468.75
+   },
+   "Gypse": {
+    "MIX": 585.14
+   },
+   "Granite": {
+    "MIX": 2651.72
+   }
+  },
+  "DEX 1": {
+   "Prod humide": {
+    "CPJ 42.5": 2844.21,
+    "CPJ 32.5": 2704.65,
+    "MIX": 5548.86
+   },
+   "TOTAL (T)": {
+    "TOTAL": 5548.86
+   },
+   "Tps de prod. (H)": {
+    "CPJ 42.5": 35.92,
+    "CPJ 32.5": 33.67,
+    "MIX": 69.58
+   },
+   "Débit (T/h)": {
+    "CPJ 42.5": 79.19,
+    "CPJ 32.5": 80.34,
+    "MIX": 79.74
+   },
+   "CES (KWh/t)": {
+    "CPJ 42.5": 41.41,
+    "CPJ 32.5": 38.31,
+    "MIX": 39.11
+   },
+   "CS Gasoil+DDO (L/t)": {
+    "CPJ 42.5": 2.366,
+    "CPJ 32.5": 2.697,
+    "MIX": 2.477
+   },
+   "% K/C Humide": {
+    "CPJ 42.5": 0.589648317601982,
+    "CPJ 32.5": 0.4766642633982204,
+    "MIX": 0.5345771675067185
+   },
+   "expedition_par_produit": {
+    "CPJ 32.5": 3031.0,
+    "CPJ 42.5": 2215.62
+   },
+   "days_count": 7,
+   "site": "SCCI1",
+   "date_debut": "2026-11-30",
+   "date_fin": "2026-12-06",
+   "date_range": "30/11 - 06/12",
+   "faits_marquants": [
+    "30/11 : expédition 760.46 t ; production 0.00 t",
+    "30/11 — 1 • Réceptions matières : Clinker : 0,0 t ; Gypse : 0,0 t ; Pz : 0,0 t ; Granite : 134,72 t ; Laitier 0,0 t ; Calcaire : 0t 2 • 06h00 à 24h00 : Broyeur A à l’arrêt pour Entretien Hebdomadaire.",
+    "30/11 — • 0 6h00 à 24h00 : Broyeur B à l’arrêt pour Interconnexion au site 2.",
+    "01/12 : expédition 1073.00 t ; production 1296.83 t",
+    "01/12 — 1 • Réceptions matières : Clinker : 0,0 t ; Gypse : 0,0 t ; Pz : 0,0 t ; Granite : 0,0 t ; Laitier 0,0 t ; Calcaire : 0t",
+    "01/12 — 2 • 06h00 à 24h00 : Broyeur B à l’arrêt pour Interconnexion au site 2.",
+    "02/12 : expédition 770.00 t ; production 1690.01 t",
+    "02/12 — 1 • Réceptions matières : Clinker : 0,0 t ; Gypse : 0,0 t ; Pz : 0,0 t ; Granite : 0,0 t ; Laitier 0,0 t ; Calcaire : 0t",
+    "02/12 — 2 • 06h00 à 24h00 : Broyeur B à l’arrêt pour Interconnexion au site 2.",
+    "03/12 : expédition 1095.00 t ; production 0.00 t",
+    "03/12 — 1 • Réceptions matières : Clinker : 0,0 t ; Gypse : 0,0 t ; Pz : 0,0 t ; Granite : 0,0 t ; Laitier 0,0 t ; Calcaire : 0t",
+    "03/12 — 2 • 06h00 à 06h00 : Broyeur A à l’arrêt pour Inspection et Entretien",
+    "03/12 — • 06h00 à 06h00 : Broyeur B à l’arrêt pour Interconnexion au site 2.",
+    "04/12 : expédition 958.16 t ; production 1575.65 t",
+    "04/12 — 1 • Réceptions matières : Clinker : 0,0 t ; Gypse : 0,0 t ; Pz : 0,0 t ; Granite : 0,0 t ; Laitier :0,0 t ;Calcaire : 0,0 t",
+    "04/12 — 2 • 06h00-10h50 : Broyeur A à l’arrêt pour optimisation",
+    "04/12 — • 06h00-06h00 : Broyeur B à l’arrêt pour utilisation de l’interconnexion avec le site 2",
+    "05/12 : expédition 590.00 t ; production 986.37 t",
+    "05/12 — 1 • Réceptions matières : Clinker : 0,0 t ; Gypse : 0,0 t ; Pz : 0,0 t ; Granite : 0,0 t ; Laitier :0,0 t ;Calcaire : 0,0 t",
+    "05/12 — 2 • 06h00-10h50 : Broyeur A à l’arrêt pour optimisation",
+    "05/12 — • 06h00-06h00 : Broyeur B à l’arrêt pour utilisation de l’interconnexion avec le site 2",
+    "06/12 : expédition 0.00 t ; production 0.00 t",
+    "06/12 — 1 • Réceptions matières : Clinker : 0,0 t ; Gypse : 0,0 t ; Pz : 0,0 t ; Granite : 0,0 t ; Laitier :0,0 t ;Calcaire : 0,0 t",
+    "06/12 — 2 • 06h00-06h00 : Broyeur A à l’arrêt pour niveaux suffisant des silos",
+    "06/12 — • 06h00-06h00 : Broyeur B à l’arrêt pour utilisation de l’interconnexion avec le site 2"
+   ],
+   "% K/C Sec": {
+    "CPJ 42.5": 0.599411361848239,
+    "CPJ 32.5": 0.48731203863981054,
+    "MIX": 0.5449302517636854
+   },
+   "Clinker": {
+    "MIX": 2966.3
+   },
+   "Gypse": {
+    "MIX": 279.3
+   },
+   "Granite": {
+    "MIX": 1904.13
+   },
+   "Laitier": {
+    "MIX": 399.14
+   },
+   "Prod. Sèche": {
+    "CPJ 42.5": 2795.51,
+    "CPJ 32.5": 2643.3,
+    "MIX": 5438.81
+   },
+   "Facteur de débit (%)": {
+    "CPJ 42.5": 1.0558567053364243,
+    "CPJ 32.5": 1.071148514851487,
+    "MIX": 1.1669876091718996
+   },
+   "Gasoil": {
+    "MIX": 13743.95
+   },
+   "Adj. SIKA": {
+    "MIX": 2219.55
+   },
+   "rapport_officiel": {
+    "source": "Rapport Hebdo  SEM 49 2026.xlsx — SCCI DEX1, point de la semaine 49 du 30/11 au 06/12/2026",
+    "taux_casse_pct": 0.92,
+    "ventes_detail_t": {
+     "CPJ 32,5 SAC": 3031,
+     "CPJ 42,5 SAC": 2062,
+     "CPA 42,5 SAC": 0.0,
+     "CPA 52,5 SAC": 0.0,
+     "CPJ 32,5 VRAC": 0.0,
+     "CPJ 42,5 VRAC": 153.62,
+     "CPA 42,5 VRAC": 0.0,
+     "CPA 52,5 VRAC": 0.0,
+     "CHF VRAC": 0.0
+    },
+    "ventes_sacs_t": 5093,
+    "ventes_vracs_t": 153.62,
+    "transfert_t": 0.0
+   },
+   "excel_detail": {
+    "prod_humide_t": {
+     "CPA 52.5": 0.0,
+     "CPJ 42.5": 2844.2139999999927,
+     "CPJ 32.5": 2704.650000000005,
+     "CHF": 0.0,
+     "MIX": 5548.863999999998
+    },
+    "prod_seche_t": {
+     "CPA 52.5": 0.0,
+     "CPJ 42.5": 2795.510034599993,
+     "CPJ 32.5": 2643.304637200005,
+     "CHF": 0.0,
+     "MIX": 5438.814671799998
+    },
+    "ces_kwh_t": {
+     "CPJ 42.5": 41.405298538420965,
+     "CPJ 32.5": 38.30745462524383,
+     "MIX": 39.1084012871824
+    },
+    "tps_prod_h": {
+     "CPJ 42.5": 35.916666666666664,
+     "CPJ 32.5": 33.66666666666667,
+     "MIX": 69.58333333333334
+    },
+    "debit_t_h": {
+     "CPJ 42.5": 79.18925290023182,
+     "CPJ 32.5": 80.33613861386152,
+     "MIX": 79.74415329341313
+    }
+   }
   }
  },
  "2026-W50": {
@@ -44648,66 +44869,79 @@
   },
   "DEX 2": {
    "Prod humide": {
-    "CPA 52.5": 8542.38,
     "CPJ 42.5": 3775.39,
+    "CPA 52.5": 8542.38,
     "MIX": 12317.77
    },
-   "Prod. Sèche": {},
    "TOTAL (T)": {
     "TOTAL": 12317.77
    },
-   "CES (KWh/t)": {
-    "MIX": 33.13
-   },
-   "CS Gasoil+DDO (L/t)": {},
    "Tps de prod. (H)": {
+    "CPJ 42.5": 27.95,
+    "CPA 52.5": 66.2,
     "MIX": 94.15
    },
    "Débit (T/h)": {
+    "CPJ 42.5": 135.08,
+    "CPA 52.5": 129.04,
     "MIX": 130.83
    },
-   "% K/C Sec": {
-    "MIX": 0.7766
+   "CES (KWh/t)": {
+    "CPJ 42.5": 32.08,
+    "CPA 52.5": 33.6,
+    "MIX": 33.13
    },
+   "CS Gasoil+DDO (L/t)": {},
    "% K/C Humide": {
-    "MIX": 0.7766
+    "CPJ 42.5": 0.5768,
+    "CPA 52.5": 0.8,
+    "MIX": 0.7315
+   },
+   "expedition_par_produit": {
+    "CPJ 42.5": 3935.0,
+    "CPA 42.5": 1149.6,
+    "CPA 52.5": 7523.0
    },
    "days_count": 7,
+   "site": "SCCI2",
    "date_debut": "2026-11-23",
    "date_fin": "2026-11-29",
    "date_range": "23/11 - 29/11",
    "faits_marquants": [
-    "23/11 : expédition 1411.60 t ; production 0.00 t ; arrêts 24.00 h",
+    "23/11 : expédition 1411.60 t ; production 0.00 t",
     "23/11 — 06h00-19h00 : Arrêt broyeur pour entretien hebdomadaire 1 2 19h00-06h00 : Arrêt du broyeur pour coupure CIE",
-    "24/11 : expédition 2695.36 t ; production 2216.16 t ; arrêts 6.32 h",
+    "24/11 : expédition 2695.36 t ; production 2216.16 t",
     "24/11 — 06h00-08h31 : Arrêt broyeur pour bon niveau des silos 1 Plusieurs arrêts dû à un déport bande répété sur la bande 2 1621BC01 3 Réception de 4566,30T de clinker",
-    "25/11 : expédition 1839.02 t ; production 1843.84 t ; arrêts 10.32 h",
+    "25/11 : expédition 1839.02 t ; production 1843.84 t",
     "25/11 — 19h02-01h30 : Arrêt broyeur pour optimisation 1 2 Plusieurs arrêts du broyeur dû à des baisses de tension 3 Réception de 2430,72T de clinker",
-    "26/11 : expédition 1931.98 t ; production 1543.20 t ; arrêts 12.20 h",
+    "26/11 : expédition 1931.98 t ; production 1543.20 t",
     "26/11 — 17h58-02h17 : Arrêt broyeur pour effacement CIE 1 2 Réception de 937,68T de clinker",
-    "27/11 : expédition 2312.64 t ; production 2104.82 t ; arrêts 7.33 h",
-    "28/11 : expédition 1747.00 t ; production 3044.52 t ; arrêts 1.35 h",
-    "29/11 : expédition 670.00 t ; production 1565.23 t ; arrêts 12.33 h"
+    "27/11 : expédition 2312.64 t ; production 2104.82 t",
+    "27/11 — 18h5-00h19 : Arrêt broyeur pour optimisation",
+    "28/11 : expédition 1747.00 t ; production 3044.52 t",
+    "28/11 — 02h24-02h53 ; 03h51-04h12 : Arrêt broyeur pour baisse de 1 tension",
+    "29/11 : expédition 670.00 t ; production 1565.23 t",
+    "29/11 — 17h40-06h00 : Arrêt broyeur pour silos pleins"
    ],
+   "% K/C Sec": {
+    "CPJ 42.5": 0.5768,
+    "CPA 52.5": 0.8,
+    "MIX": 0.7315
+   },
    "Clinker": {
-    "MIX": 4351.25
+    "MIX": 9011.05
    },
    "Gypse": {
-    "MIX": 280.1
+    "MIX": 615.8
    },
    "Pouzzolane": {
     "MIX": 971.85
    },
    "Granite": {
-    "MIX": 971.85
+    "MIX": 2690.92
    },
    "Laitier": {
     "MIX": 5603.2
-   },
-   "expedition_par_produit": {
-    "CPJ 42.5": 2120.0,
-    "CPA 42.5": 933.96,
-    "CPA 52.5": 4824.0
    }
   }
  }

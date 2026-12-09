@@ -10748,9 +10748,9 @@ def _render_quality_control_charts(selected_product):
     """Affiche les cartes de contrôle qualité avec toutes les métriques disponibles."""
     from datetime import date
 
-    # ──── SYNTHÈSE RÉUNIONS QUALITÉ (11/08, 22/09, 29/09, 06/10, 10/11, 17/11 & 24/11/2026) ────
-    st.html("<div class='section-title'>🔬 Réunions Qualité — Synthèse (réunions du 11/08, du 22/09, du 29/09, du 06/10, du 10/11, du 17/11 et du 24/11/2026)</div>")
-    st.caption("Source : présentations « REUNION QUALITE 11-08-26 », « REUNION QUALITE 22-09-26 », « REUNION QUALITE 29-09-26 », « REUNION QUALITE 06-10-26 », « REUNION QUALITE 10-11-26 », « REUNION QUALITE 17-11-26 » et « REUNION QUALITE 24-11-26 » — Direction Qualité.")
+    # ──── SYNTHÈSE RÉUNIONS QUALITÉ (11/08, 22/09, 29/09, 06/10, 10/11, 17/11, 24/11 & 08/12/2026) ────
+    st.html("<div class='section-title'>🔬 Réunions Qualité — Synthèse (réunions du 11/08, du 22/09, du 29/09, du 06/10, du 10/11, du 17/11, du 24/11 et du 08/12/2026)</div>")
+    st.caption("Source : présentations « REUNION QUALITE 11-08-26 », « REUNION QUALITE 22-09-26 », « REUNION QUALITE 29-09-26 », « REUNION QUALITE 06-10-26 », « REUNION QUALITE 10-11-26 », « REUNION QUALITE 17-11-26 », « REUNION QUALITE 24-11-26 » et « REUNION QUALITE 08-12-26 » — Direction Qualité.")
 
     # ──── ÉVOLUTION GRAPHIQUE DES RÉUNIONS QUALITÉ (11/08 → 22/09 → 29/09/2026) ────
     with st.expander("📈 Évolution des résistances entre réunions qualité — 11/08 → 22/09 → 29/09 → 06/10/2026 (cliquer pour déplier)", expanded=False):
@@ -10791,8 +10791,8 @@ def _render_quality_control_charts(selected_product):
 
 
     # ──── COMPTES RENDUS DÉTAILLÉS DES RÉUNIONS QUALITÉ ────
-    with st.expander("🗂️ Réunions de Qualité — comptes rendus détaillés (22/09, 29/09, 06/10, 10/11, 17/11 & 24/11/2026) (cliquer pour déplier)", expanded=False):
-        st.caption("📋 Chaque sous-section ci-dessous correspond à un compte-rendu de réunion qualité ; la période des KPI est rappelée dans chaque sous-section (S39 pour le 22/09, S40 pour le 29/09, S41 pour le 06/10, S45 pour le 10/11, S46 pour le 17/11 et S47 pour le 24/11/2026).")
+    with st.expander("🗂️ Réunions de Qualité — comptes rendus détaillés (22/09, 29/09, 06/10, 10/11, 17/11, 24/11 & 08/12/2026) (cliquer pour déplier)", expanded=False):
+        st.caption("📋 Chaque sous-section ci-dessous correspond à un compte-rendu de réunion qualité ; la période des KPI est rappelée dans chaque sous-section (S39 pour le 22/09, S40 pour le 29/09, S41 pour le 06/10, S45 pour le 10/11, S46 pour le 17/11, S47 pour le 24/11 et S49 pour le 08/12/2026).")
         # Alertes résistances mécaniques (réunion du 22/09/2026)
         with st.expander("📌 Réunion Qualité du 22/09/2026 — alertes résistances, conformité & benchmarks (cliquer pour déplier)", expanded=False):
             st.caption("📅 Période des KPI ci-dessous : résistances mesurées en semaine 39 (données labo du 14–20/09/2026) ; benchmarks : campagne août–septembre 2026. Source : réunion qualité du 22/09/2026.")
@@ -11338,6 +11338,90 @@ def _render_quality_control_charts(selected_product):
             - **Réclamations qualité clients** : procédure QHSE toujours en attente de recommandations / approbation du contrôle interne.
             """)
 
+        with st.expander("🗓️ Réunion Qualité du 08/12/2026 — humidité MP S49, écarts sem. 01–07/12, résistances mécaniques & benchmark novembre (cliquer pour déplier)", expanded=False):
+            st.caption("📅 Période des KPI ci-dessous : humidité matières premières semaine 49 (30/11–06/12/2026) ; écarts de production semaine du 01–07/12/2026 ; résistances mécaniques 2/7/28 j (comparées à S49). Source : présentation « REUNION QUALITE 08-12-26 » — Direction Qualité.")
+
+            r081, r082, r083, r084 = st.columns(4)
+            with r081:
+                st.html(dg_kpi_box("CPJ 32.5 R — Rc 28 j (Site 1)", "26,2 MPa",
+                                   "S49 : 25,8 — non conforme, déficit ≈ 19 % vs 32,5 MPa", "neg"))
+            with r082:
+                st.html(dg_kpi_box("CPJ 42.5 N — Rc 28 j (Site 1)", "36,0 MPa",
+                                   "S49 : 37,1 — déficit 6,5 MPa (−16 %) vs 42,5 MPa", "neg"))
+            with r083:
+                st.html(dg_kpi_box("CPJ 42.5 N — Rc 28 j (Site 2)", "27,5 MPa",
+                                   "non-conformité systémique — déficit 15,0 MPa (−35 %)", "neg"))
+            with r084:
+                st.html(dg_kpi_box("CPA 52.5 N — Rc 28 j (Site 2)", "48,2 MPa",
+                                   "S49 : 46,6 — déficit 4,3 MPa (−8 %) vs 52,5 MPa", "neg"))
+
+            _rq08_prod = ["CPJ 32.5 R — Site 1", "CPJ 42.5 N — Site 1", "CPJ 42.5 N — Site 2", "CPA 52.5 N — Site 2"]
+            _rq08_rc2 = [9.1, 11.8, 12.1, 23.0]
+            _rq08_rc7 = [16.8, 21.0, 22.2, 37.1]
+            _rq08_rc28 = [26.2, 36.0, 27.5, 48.2]
+            _rq08_norm28 = [32.5, 42.5, 42.5, 52.5]
+            fig_rq08 = go.Figure()
+            fig_rq08.add_trace(go.Bar(name="Rc 2 j", x=_rq08_prod, y=_rq08_rc2, marker_color="#94a3b8",
+                                      text=[f"{v:.2f}".rstrip("0").rstrip(".").replace(".", ",") for v in _rq08_rc2], textposition="outside"))
+            fig_rq08.add_trace(go.Bar(name="Rc 7 j", x=_rq08_prod, y=_rq08_rc7, marker_color="#1E4D8F",
+                                      text=[f"{v:.1f}".replace(".", ",") for v in _rq08_rc7], textposition="outside"))
+            fig_rq08.add_trace(go.Bar(name="Rc 28 j", x=_rq08_prod, y=_rq08_rc28, marker_color="#F58220",
+                                      text=[f"{v:.1f}".replace(".", ",") for v in _rq08_rc28], textposition="outside"))
+            fig_rq08.add_trace(go.Scatter(name="Exigence normative 28 j", x=_rq08_prod, y=_rq08_norm28, mode="markers",
+                                          marker=dict(symbol="line-ns", size=20, color="#ef4444", line=dict(width=3))))
+            fig_rq08.update_layout(title="Résistances mécaniques 2 / 7 / 28 jours (MPa) — réunion du 08/12/2026",
+                                   template="plotly_white", height=440, barmode="group", yaxis_title="MPa",
+                                   legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="center", x=0.5))
+            st.plotly_chart(fig_rq08, use_container_width=True, key="chart_reunion_qualite_rc_0812")
+
+            st.markdown("""
+            **💧 Humidité des matières premières (semaine 49, 30/11–06/12/2026)** — Site 1 : ✅ **retour à la normale de l'humidité clinker** (0,19 % → 0,07 %) grâce à l'arrêt du transfert du clinker stocké à l'extérieur ; ❌ **forte hausse de l'humidité gypse +36,3 %** (3,3 % → 4,5 %, stockage prolongé à l'extérieur exposé à la pluie — hors spectre ≤ 3 %).
+            """)
+            _h081, _h082 = st.columns(2)
+            with _h081:
+                st.markdown("**Site 1 — humidité alimentation broyeur (01–06/12/2026)**")
+                _h1 = pd.DataFrame({
+                    "Matière": ["Clinker", "Gypse", "Granite"],
+                    "Moyenne (%)": ["0,07", "4,54", "4,84"],
+                    "Écart-type": ["0,03", "1,29", "0,69"],
+                    "Spectre": ["≤ 0,2 %", "≤ 3 %", "≤ 5 %"],
+                })
+                st.dataframe(_h1, use_container_width=True, hide_index=True)
+            with _h082:
+                st.markdown("**Site 2 — humidité alimentation broyeur (30/11–06/12/2026)**")
+                _h2 = pd.DataFrame({
+                    "Matière": ["Clinker", "Gypse", "Granite + laitier"],
+                    "Moyenne (%)": ["0,08", "1,87", "4,73"],
+                    "Écart-type": ["0,01", "0,67", "1,07"],
+                    "Spectre": ["≤ 0,2 %", "≤ 3 %", "≤ 5 %"],
+                })
+                st.dataframe(_h2, use_container_width=True, hide_index=True)
+
+            st.markdown("""**📊 Écarts de production — semaine du 01 au 07/12/2026**
+            ⚠️ **CPA 52,5 N (Site 2)** : RI = 11,1 % conforme (≤ 15 %) — mais rappel S49 : RI non conforme à l'exigence NI 05.06.001:2023 sur le CPJ 42,5 N.
+            """)
+            _ec08 = pd.DataFrame({
+                "Produit": ["CPJ 42,5 N (K/C 57 %)", "CPA 52,5 N (K/C 80 %)", "CEM II 42,5 N (K/C 60 %)", "CEM II 42,5 N (K/C 57 %)", "CEM II 32,5 R (K/C 47 %)"],
+                "Refus 45µm (%)": ["5,5", "3,8", "10,2", "9,03", "10,0"],
+                "Cible refus": ["4–6 %", "3–4 %", "6–8 %", "6–8 %", "6–8 %"],
+                "SO3 (%)": ["2,81", "2,65", "2,6", "2,7", "2,6"],
+                "Cible SO3": ["2,5–2,9 %", "2,3–2,7 %", "2,5–2,9 %", "2,5–2,9 %", "2,5–2,9 %"],
+                "RI (%)": ["29,7", "11,1", "22,1", "32,09", "36,6"],
+                "Cible RI": ["≤ 34 %", "≤ 15 %", "≤ 25 %", "≤ 34 %", "≤ 39 %"],
+            })
+            st.dataframe(_ec08, use_container_width=True, hide_index=True)
+
+            st.markdown("""
+            **📋 Points d'attention & actions (réunion du 08/12/2026)**
+            - **CPJ 42.5 N Site 2** : Rc 2 j = 12,1 MPa (conforme norme, clinker réactif) mais −5 MPa sous l'objectif interne (17) ; Rc 7 j = 22,2 MPa (−26 % vs 30 visé) ; Rc 28 j = 27,5 MPa — **non-conformité systémique, déficit alarmant de 15,0 MPa (−35 %)** vs 42,5 MPa → action corrective obligatoire (rehausser le K/C 57 %).
+            - **CPA 52.5 N Site 2** : ✅ Rc 2 j = 23,0 MPa — toutes conformes à l'exigence normative (≥ 20 MPa), stabilité vs S48 (+0,6 MPa) ; ❌ Rc 28 j = 48,2 MPa — non conforme (−4,3 MPa, −8 %) ; Rc 7 j = 37,1 MPa, −1,9 MPa sous l'objectif interne (39).
+            - **CPJ 32.5 R Site 1** : Rc 2 j = 9,1 MPa — **25 % de conformité normative seulement (≥ 10 MPa)** ; Rc 7 j = 16,8 MPa (0 % conformité interne ≥ 22) ; Rc 28 j = 26,2 MPa — déficit critique ≈ 19 %.
+            - **CPJ 42.5 N Site 1** : Rc 2 j = 11,8 MPa — 100 % conforme à la norme mais 0 % à l'objectif interne (≥ 17, déficit ≈ 31 %) ; Rc 28 j = 36,0 MPa — déficit 5,4 MPa (−16 %).
+            - **Humidité MP Site 1** : ✅ clinker revenu à 0,07 % (arrêt du clinker extérieur) ; ❌ gypse 4,54 % (+36,3 %, hors spectre) → surveiller les énergies de séchage.
+            - **Benchmark novembre 2026** : comparatif résistances 2/7/28 j des CEM II 42,5 N concurrents (CIMPOR, LAFARGE, CIM IVOIRE, CIMAF, LIMAK) intégré à la présentation.
+            - **Suivi des décisions** : planification chargement CPJ 42.5 N Abidjan / intérieur (Site 1) — toujours en attente d'une date de discussion ; pesée obligatoire des sacs (50 kg / 40 kg) — en cours d'exécution.
+            """)
+
     # Humidité matières premières + écarts de production (réunion du 22/09/2026, sem. du 14-20/09)
     with st.expander("💧 Humidité matières premières & écarts de production vs consignes — semaine du 14–20/09/2026 (cliquer pour déplier)", expanded=False):
         rh1, rh2 = st.columns(2)
@@ -11363,7 +11447,13 @@ def _render_quality_control_charts(selected_product):
             st.dataframe(_ecarts, use_container_width=True, hide_index=True)
 
     # Actions & suivi + rappel réunion du 11/08/2026
-    with st.expander("📝 Actions & suivi des réunions qualité (11/08 → 24/11/2026)", expanded=False):
+    with st.expander("📝 Actions & suivi des réunions qualité (11/08 → 08/12/2026)", expanded=False):
+        st.markdown("""
+        **Suivi des décisions (compte-rendu du 08/12/2026)**
+        - **Production CPJ 42.5 N Abidjan / intérieur (Site 1)** : chargement sans incident sur les KPI — planification à définir pour éviter plaintes clients ; *statut : en attente d'une date pour discuter des dispositions*.
+        - **Contrôle poids des sacs** : respect obligatoire 50 kg / 40 kg — pesée d'un sac par bec et correction des anomalies ; *statut : en cours d'exécution*.
+        - **Humidité gypse Site 1** : +36,3 % (4,5 %, hors spectre ≤ 3 %) liée au stockage extérieur — surveillance séchage.
+        """)
         st.markdown("""
         **Suivi des décisions (compte-rendu du 29/09/2026)**
         - **Résistances 28 j toujours non conformes** sur les 4 gammes (CPA 52.5 N S2 : 45,7 MPa ; CPJ 42.5 N S1 : 33,7 ; CPJ 42.5 N S2 : 28,7 ; CPJ 32.5 R S1 : 22,4) — poursuite du mélange clinker hydraté concassé à 20 % et du suivi hebdomadaire.

@@ -1922,19 +1922,60 @@
   },
   {
    "date": "2026-12-01",
-   "expedie_t": 1065.0,
-   "mtd_t": 1065.0,
-   "dex1_t": 410.0,
-   "dex2_t": 655.0,
-   "source": "Suivi production et maintenance(8).txt"
+   "expedie_t": 4035.38,
+   "mtd_t": 4035.38,
+   "dex1_t": 1073.0,
+   "dex2_t": 2962.38,
+   "source": "Suivi production et maintenance(9).txt"
+  },
+  {
+   "date": "2026-12-02",
+   "expedie_t": 2588.6,
+   "mtd_t": 6624.0,
+   "dex1_t": 770.0,
+   "dex2_t": 1818.62,
+   "source": "Suivi production et maintenance(9).txt"
+  },
+  {
+   "date": "2026-12-03",
+   "expedie_t": 2940.0,
+   "mtd_t": 9564.0,
+   "dex1_t": 1095.0,
+   "dex2_t": 1845.0,
+   "source": "Suivi production et maintenance(9).txt"
+  },
+  {
+   "date": "2026-12-04",
+   "expedie_t": 2881.16,
+   "mtd_t": 12505.16,
+   "dex1_t": 958.16,
+   "dex2_t": 1985.0,
+   "source": "Suivi production et maintenance(9).txt"
+  },
+  {
+   "date": "2026-12-05",
+   "expedie_t": 2336.16,
+   "mtd_t": 14841.32,
+   "dex1_t": 590.0,
+   "dex2_t": 1746.16,
+   "source": "Suivi production et maintenance(9).txt"
+  },
+  {
+   "date": "2026-12-07",
+   "expedie_t": 3338.32,
+   "mtd_t": 18179.66,
+   "dex1_t": 990.0,
+   "dex2_t": 2348.32,
+   "source": "Suivi production et maintenance(9).txt"
   }
  ],
  "meta": {
-  "parsed_at": "2026-12-01",
+  "parsed_at": "2026-12-09",
   "sources": [
    "Suivi production et maintenance(8).txt",
+   "Suivi production et maintenance(9).txt",
    "Suivi commercial SC-CI(5).txt"
   ],
-  "note": "production jusqu’au 01/12/2026 ; commercial jusqu’au 31/10/2026"
+  "note": "production jusqu’au 07/12/2026 ; commercial jusqu’au 31/10/2026"
  }
 }

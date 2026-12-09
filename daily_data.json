@@ -261692,10 +261692,10 @@
   "DEX 2": {
    "date": "2026-11-27",
    "site": "DEX 2",
-   "source_pdf": "KPI Journaliers Groupe 27112026.xlsx (RPJ manquant)",
+   "source_pdf": "SCCI 2_RPJ_27112026.pdf",
    "expedition": {
-    "total_sacs": 0.0,
-    "total_vracs": 0.0,
+    "total_sacs": 2137.0,
+    "total_vracs": 175.64,
     "total_big_bag": 0.0,
     "total_jour": 2312.64,
     "MC 12.5": {
@@ -261709,17 +261709,17 @@
      "big_bag": 0.0
     },
     "CPJ 42.5": {
-     "sacs": 0.0,
+     "sacs": 880.0,
      "vracs": 0.0,
      "big_bag": 0.0
     },
     "CPA 42.5": {
-     "sacs": 0.0,
-     "vracs": 0.0,
+     "sacs": 10.0,
+     "vracs": 175.64,
      "big_bag": 0.0
     },
     "CPA 52.5": {
-     "sacs": 0.0,
+     "sacs": 1247.0,
      "vracs": 0.0,
      "big_bag": 0.0
     },
@@ -261732,33 +261732,125 @@
     "whatsapp_mtd": 47598.7
    },
    "production": {
-    "total_production": {
-     "CPA 52.5": {
-      "Mills": 1605.17
+    "matieres_premieres": {
+     "clinker": {
+      "CPJ 42.5": 285.0,
+      "CPA 52.5": 1284.0,
+      "Total": 1569.0
      },
+     "gypse": {
+      "CPJ 42.5": 24.95,
+      "CPA 52.5": 80.28,
+      "Total": 105.23
+     },
+     "granite": {
+      "CPJ 42.5": 189.7,
+      "CPA 52.5": 240.89,
+      "Total": 430.59
+     }
+    },
+    "total_production": {
      "CPJ 42.5": {
       "Mills": 499.65
+     },
+     "CPA 52.5": {
+      "Mills": 1605.17
      },
      "Total": {
       "Mills": 2104.82
      }
     },
+    "ces_mills": {
+     "CPJ 42.5": {
+      "Mills": 33.69
+     },
+     "CPA 52.5": {
+      "Mills": 35.79
+     },
+     "Total": {
+      "Mills": 35.29
+     }
+    },
+    "fuel_mills": {
+     "CPJ 42.5": {
+      "Mills": 0.0
+     },
+     "CPA 52.5": {
+      "Mills": 0.0
+     },
+     "Total": {
+      "Mills": 0.0
+     }
+    },
     "debit_broyeur": {
+     "CPJ 42.5": {
+      "Mills": 133.24
+     },
+     "CPA 52.5": {
+      "Mills": 124.27
+     },
      "Total": {
       "Mills": 126.29
      }
     },
-    "ces_mills": {
+    "temps_broyage": {
+     "CPJ 42.5": {
+      "Mills": 3.75
+     },
+     "CPA 52.5": {
+      "Mills": 12.92
+     },
      "Total": {
-      "Mills": 35.29
+      "Mills": 16.67
      }
     },
     "total_matieres": {
      "production": 2104.82,
      "total": 2104.82,
      "ces": 35.29,
+     "fuel": 0.0,
      "debit": 126.29,
-     "temps": 16.67
+     "temps": 16.67,
+     "clinker": 1569.0,
+     "gypse": 105.23,
+     "granite": 430.59
+    },
+    "stock_mp": {
+     "clinker": {
+      "recu": 0.0,
+      "stock": 95830.27500000101,
+      "autonomie": 43.55921590909137
+     },
+     "gypse": {
+      "recu": 0.0,
+      "stock": 17468.71130000009,
+      "autonomie": 34.93742260000018
+     },
+     "argile_calcinee": {
+      "recu": 0.0,
+      "stock": 0.0,
+      "autonomie": 0.0
+     },
+     "pouzzolane": {
+      "recu": 0.0,
+      "stock": 10.0,
+      "autonomie": 0.0
+     },
+     "granite": {
+      "recu": 0.0,
+      "stock": 9662.575000000063,
+      "autonomie": 10.736194444444514
+     },
+     "calcaire": {
+      "recu": 0.0,
+      "stock": 0.0,
+      "autonomie": 0.0
+     },
+     "laitier": {
+      "recu": 0.0,
+      "stock": 0.0,
+      "autonomie": 0.0
+     }
     },
     "arrets_broyeur": {
      "non_planifie": null,
@@ -261779,50 +261871,33 @@
      }
     }
    },
-   "quality": {},
-   "faits_marquants": [],
-   "stocks": {},
+   "quality": {
+    "Broyeur": {
+     "CPJ 42.5": {
+      "k_c": "57,0%"
+     },
+     "CPA 52.5": {
+      "refus_45u": 3.94,
+      "so3": 2.67,
+      "blaine": 4117.8,
+      "paf": 2.6,
+      "k_c": "80,0%"
+     }
+    }
+   },
+   "faits_marquants": [
+    "18h5-00h19 : Arrêt broyeur pour optimisation"
+   ],
+   "stocks": {
+    "SILO 1 (CPJ 42,5)": 2052.0,
+    "SILO 2 (CPA 52,5)": 3232.0,
+    "total_disponible": 5284.0,
+    "TOTAL DISPONIBLE": 5284.0
+   },
    "receptions_mp": {},
    "computed": {
     "CES_Site": 35.29,
     "Debit_Site": 126.29
-   },
-   "stock_mp": {
-    "clinker": {
-     "recu": 0.0,
-     "stock": 95830.27500000101,
-     "autonomie": 43.55921590909137
-    },
-    "gypse": {
-     "recu": 0.0,
-     "stock": 17468.71130000009,
-     "autonomie": 34.93742260000018
-    },
-    "argile_calcinee": {
-     "recu": 0.0,
-     "stock": 0.0,
-     "autonomie": 0.0
-    },
-    "pouzzolane": {
-     "recu": 0.0,
-     "stock": 10.0,
-     "autonomie": 0.0
-    },
-    "granite": {
-     "recu": 0.0,
-     "stock": 9662.575000000063,
-     "autonomie": 10.736194444444514
-    },
-    "calcaire": {
-     "recu": 0.0,
-     "stock": 0.0,
-     "autonomie": 0.0
-    },
-    "laitier": {
-     "recu": 0.0,
-     "stock": 0.0,
-     "autonomie": 0.0
-    }
    }
   }
  },
@@ -262065,9 +262140,9 @@
   "DEX 2": {
    "date": "2026-11-28",
    "site": "DEX 2",
-   "source_pdf": "KPI Journaliers Groupe 28112026.xlsx (RPJ manquant)",
+   "source_pdf": "SCCI 2_RPJ_28112026.pdf",
    "expedition": {
-    "total_sacs": 0.0,
+    "total_sacs": 1747.0,
     "total_vracs": 0.0,
     "total_big_bag": 0.0,
     "total_jour": 1747.0,
@@ -262082,17 +262157,17 @@
      "big_bag": 0.0
     },
     "CPJ 42.5": {
-     "sacs": 0.0,
+     "sacs": 660.0,
      "vracs": 0.0,
      "big_bag": 0.0
     },
     "CPA 42.5": {
-     "sacs": 0.0,
+     "sacs": 30.0,
      "vracs": 0.0,
      "big_bag": 0.0
     },
     "CPA 52.5": {
-     "sacs": 0.0,
+     "sacs": 1057.0,
      "vracs": 0.0,
      "big_bag": 0.0
     },
@@ -262105,33 +262180,125 @@
     "whatsapp_mtd": 49345.7
    },
    "production": {
-    "total_production": {
-     "CPA 52.5": {
-      "Mills": 1256.81
+    "matieres_premieres": {
+     "clinker": {
+      "CPJ 42.5": 1034.5,
+      "CPA 52.5": 1005.5,
+      "Total": 2040.0
      },
+     "gypse": {
+      "CPJ 42.5": 89.39,
+      "CPA 52.5": 62.83,
+      "Total": 152.22
+     },
+     "granite": {
+      "CPJ 42.5": 663.82,
+      "CPA 52.5": 188.48,
+      "Total": 852.3
+     }
+    },
+    "total_production": {
      "CPJ 42.5": {
       "Mills": 1787.71
+     },
+     "CPA 52.5": {
+      "Mills": 1256.81
      },
      "Total": {
       "Mills": 3044.52
      }
     },
+    "ces_mills": {
+     "CPJ 42.5": {
+      "Mills": 31.6
+     },
+     "CPA 52.5": {
+      "Mills": 33.25
+     },
+     "Total": {
+      "Mills": 32.28
+     }
+    },
+    "fuel_mills": {
+     "CPJ 42.5": {
+      "Mills": 0.0
+     },
+     "CPA 52.5": {
+      "Mills": 0.0
+     },
+     "Total": {
+      "Mills": 0.0
+     }
+    },
     "debit_broyeur": {
+     "CPJ 42.5": {
+      "Mills": 137.52
+     },
+     "CPA 52.5": {
+      "Mills": 130.24
+     },
      "Total": {
       "Mills": 134.42
      }
     },
-    "ces_mills": {
+    "temps_broyage": {
+     "CPJ 42.5": {
+      "Mills": 13.0
+     },
+     "CPA 52.5": {
+      "Mills": 9.65
+     },
      "Total": {
-      "Mills": 32.28
+      "Mills": 22.65
      }
     },
     "total_matieres": {
      "production": 3044.52,
      "total": 3044.52,
      "ces": 32.28,
+     "fuel": 0.0,
      "debit": 134.42,
-     "temps": 22.65
+     "temps": 22.65,
+     "clinker": 2040.0,
+     "gypse": 152.22,
+     "granite": 852.3
+    },
+    "stock_mp": {
+     "clinker": {
+      "recu": 0.0,
+      "stock": 93790.27500000101,
+      "autonomie": 42.63194318181864
+     },
+     "gypse": {
+      "recu": 0.0,
+      "stock": 17316.49130000009,
+      "autonomie": 34.632982600000176
+     },
+     "argile_calcinee": {
+      "recu": 0.0,
+      "stock": 0.0,
+      "autonomie": 0.0
+     },
+     "pouzzolane": {
+      "recu": 0.0,
+      "stock": 10.0,
+      "autonomie": 0.0
+     },
+     "granite": {
+      "recu": 0.0,
+      "stock": 8290.575000000073,
+      "autonomie": 9.211750000000082
+     },
+     "calcaire": {
+      "recu": 0.0,
+      "stock": 0.0,
+      "autonomie": 0.0
+     },
+     "laitier": {
+      "recu": 0.0,
+      "stock": 0.0,
+      "autonomie": 0.0
+     }
     },
     "arrets_broyeur": {
      "non_planifie": null,
@@ -262152,50 +262319,37 @@
      }
     }
    },
-   "quality": {},
-   "faits_marquants": [],
-   "stocks": {},
+   "quality": {
+    "Broyeur": {
+     "CPJ 42.5": {
+      "refus_45u": 4.57,
+      "so3": 2.69,
+      "blaine": 4141.29,
+      "paf": 2.63,
+      "k_c": "57,0%"
+     },
+     "CPA 52.5": {
+      "refus_45u": 3.67,
+      "so3": 2.68,
+      "blaine": 4149.0,
+      "paf": 2.13,
+      "k_c": "80,0%"
+     }
+    }
+   },
+   "faits_marquants": [
+    "02h24-02h53 ; 03h51-04h12 : Arrêt broyeur pour baisse de 1 tension"
+   ],
+   "stocks": {
+    "SILO 1 (CPJ 42,5)": 3320.0,
+    "SILO 2 (CPA 52,5)": 3196.0,
+    "total_disponible": 6516.0,
+    "TOTAL DISPONIBLE": 6516.0
+   },
    "receptions_mp": {},
    "computed": {
     "CES_Site": 32.28,
     "Debit_Site": 134.42
-   },
-   "stock_mp": {
-    "clinker": {
-     "recu": 0.0,
-     "stock": 93790.27500000101,
-     "autonomie": 42.63194318181864
-    },
-    "gypse": {
-     "recu": 0.0,
-     "stock": 17316.49130000009,
-     "autonomie": 34.632982600000176
-    },
-    "argile_calcinee": {
-     "recu": 0.0,
-     "stock": 0.0,
-     "autonomie": 0.0
-    },
-    "pouzzolane": {
-     "recu": 0.0,
-     "stock": 10.0,
-     "autonomie": 0.0
-    },
-    "granite": {
-     "recu": 0.0,
-     "stock": 8290.575000000073,
-     "autonomie": 9.211750000000082
-    },
-    "calcaire": {
-     "recu": 0.0,
-     "stock": 0.0,
-     "autonomie": 0.0
-    },
-    "laitier": {
-     "recu": 0.0,
-     "stock": 0.0,
-     "autonomie": 0.0
-    }
    }
   }
  },
@@ -262435,9 +262589,9 @@
   "DEX 2": {
    "date": "2026-11-29",
    "site": "DEX 2",
-   "source_pdf": "KPI Journaliers Groupe 29112026.xlsx (RPJ manquant)",
+   "source_pdf": "SCCI 2_RPJ_29112026.pdf",
    "expedition": {
-    "total_sacs": 0.0,
+    "total_sacs": 670.0,
     "total_vracs": 0.0,
     "total_big_bag": 0.0,
     "total_jour": 670.0,
@@ -262452,7 +262606,7 @@
      "big_bag": 0.0
     },
     "CPJ 42.5": {
-     "sacs": 0.0,
+     "sacs": 275.0,
      "vracs": 0.0,
      "big_bag": 0.0
     },
@@ -262462,7 +262616,7 @@
      "big_bag": 0.0
     },
     "CPA 52.5": {
-     "sacs": 0.0,
+     "sacs": 395.0,
      "vracs": 0.0,
      "big_bag": 0.0
     },
@@ -262475,33 +262629,125 @@
     "whatsapp_mtd": 50015.7
    },
    "production": {
-    "total_production": {
-     "CPA 52.5": {
-      "Mills": 690.89
+    "matieres_premieres": {
+     "clinker": {
+      "CPJ 42.5": 498.27,
+      "CPA 52.5": 552.53,
+      "Total": 1050.8
      },
+     "gypse": {
+      "CPJ 42.5": 43.72,
+      "CPA 52.5": 34.53,
+      "Total": 78.25
+     },
+     "granite": {
+      "CPJ 42.5": 332.35,
+      "CPA 52.5": 103.83,
+      "Total": 436.18
+     }
+    },
+    "total_production": {
      "CPJ 42.5": {
       "Mills": 874.34
+     },
+     "CPA 52.5": {
+      "Mills": 690.89
      },
      "Total": {
       "Mills": 1565.23
      }
     },
+    "ces_mills": {
+     "CPJ 42.5": {
+      "Mills": 30.33
+     },
+     "CPA 52.5": {
+      "Mills": 32.7
+     },
+     "Total": {
+      "Mills": 31.38
+     }
+    },
+    "fuel_mills": {
+     "CPJ 42.5": {
+      "Mills": 0.0
+     },
+     "CPA 52.5": {
+      "Mills": 0.0
+     },
+     "Total": {
+      "Mills": 0.0
+     }
+    },
     "debit_broyeur": {
+     "CPJ 42.5": {
+      "Mills": 135.56
+     },
+     "CPA 52.5": {
+      "Mills": 132.44
+     },
      "Total": {
       "Mills": 134.16
      }
     },
-    "ces_mills": {
+    "temps_broyage": {
+     "CPJ 42.5": {
+      "Mills": 6.45
+     },
+     "CPA 52.5": {
+      "Mills": 5.22
+     },
      "Total": {
-      "Mills": 31.38
+      "Mills": 11.67
      }
     },
     "total_matieres": {
      "production": 1565.23,
      "total": 1565.23,
      "ces": 31.38,
+     "fuel": 0.0,
      "debit": 134.16,
-     "temps": 11.67
+     "temps": 11.67,
+     "clinker": 1050.8,
+     "gypse": 78.25,
+     "granite": 436.18
+    },
+    "stock_mp": {
+     "clinker": {
+      "recu": 0.0,
+      "stock": 92739.4750000012,
+      "autonomie": 42.15430681818236
+     },
+     "gypse": {
+      "recu": 0.0,
+      "stock": 17238.24130000009,
+      "autonomie": 34.476482600000175
+     },
+     "argile_calcinee": {
+      "recu": 0.0,
+      "stock": 0.0,
+      "autonomie": 0.0
+     },
+     "pouzzolane": {
+      "recu": 0.0,
+      "stock": 10.0,
+      "autonomie": 0.0
+     },
+     "granite": {
+      "recu": 0.0,
+      "stock": 6494.3550000000805,
+      "autonomie": 7.215950000000089
+     },
+     "calcaire": {
+      "recu": 0.0,
+      "stock": 0.0,
+      "autonomie": 0.0
+     },
+     "laitier": {
+      "recu": 0.0,
+      "stock": 0.0,
+      "autonomie": 0.0
+     }
     },
     "arrets_broyeur": {
      "non_planifie": null,
@@ -262522,50 +262768,37 @@
      }
     }
    },
-   "quality": {},
-   "faits_marquants": [],
-   "stocks": {},
+   "quality": {
+    "Broyeur": {
+     "CPJ 42.5": {
+      "refus_45u": 5.1,
+      "so3": 2.9,
+      "blaine": 3909.0,
+      "paf": 2.36,
+      "k_c": "57,0%"
+     },
+     "CPA 52.5": {
+      "refus_45u": 3.67,
+      "so3": 2.61,
+      "blaine": 4107.67,
+      "paf": 2.16,
+      "k_c": "80,0%"
+     }
+    }
+   },
+   "faits_marquants": [
+    "17h40-06h00 : Arrêt broyeur pour silos pleins"
+   ],
+   "stocks": {
+    "SILO 1 (CPJ 42,5)": 3808.0,
+    "SILO 2 (CPA 52,5)": 3612.0,
+    "total_disponible": 7420.0,
+    "TOTAL DISPONIBLE": 7420.0
+   },
    "receptions_mp": {},
    "computed": {
     "CES_Site": 31.38,
     "Debit_Site": 134.16
-   },
-   "stock_mp": {
-    "clinker": {
-     "recu": 0.0,
-     "stock": 92739.4750000012,
-     "autonomie": 42.15430681818236
-    },
-    "gypse": {
-     "recu": 0.0,
-     "stock": 17238.24130000009,
-     "autonomie": 34.476482600000175
-    },
-    "argile_calcinee": {
-     "recu": 0.0,
-     "stock": 0.0,
-     "autonomie": 0.0
-    },
-    "pouzzolane": {
-     "recu": 0.0,
-     "stock": 10.0,
-     "autonomie": 0.0
-    },
-    "granite": {
-     "recu": 0.0,
-     "stock": 6494.3550000000805,
-     "autonomie": 7.215950000000089
-    },
-    "calcaire": {
-     "recu": 0.0,
-     "stock": 0.0,
-     "autonomie": 0.0
-    },
-    "laitier": {
-     "recu": 0.0,
-     "stock": 0.0,
-     "autonomie": 0.0
-    }
    }
   }
  },
@@ -262720,12 +262953,2203 @@
   "DEX 2": {
    "date": "2026-11-30",
    "site": "DEX 2",
-   "source_pdf": "KPI Journaliers Groupe 30112026.xlsx (RPJ manquant)",
+   "source_pdf": "SCCI 2_RPJ_30112026.pdf",
+   "expedition": {
+    "total_sacs": 1457.0,
+    "total_vracs": 52.1,
+    "total_big_bag": 0.0,
+    "total_jour": 1509.1,
+    "MC 12.5": {
+     "sacs": 0.0,
+     "vracs": 0.0,
+     "big_bag": 0.0
+    },
+    "CPJ 32.5": {
+     "sacs": 0.0,
+     "vracs": 0.0,
+     "big_bag": 0.0
+    },
+    "CPJ 42.5": {
+     "sacs": 525.0,
+     "vracs": 0.0,
+     "big_bag": 0.0
+    },
+    "CPA 42.5": {
+     "sacs": 0.0,
+     "vracs": 52.1,
+     "big_bag": 0.0
+    },
+    "CPA 52.5": {
+     "sacs": 932.0,
+     "vracs": 0.0,
+     "big_bag": 0.0
+    },
+    "CHF": {
+     "sacs": 0.0,
+     "vracs": 0.0,
+     "big_bag": 0.0
+    },
+    "whatsapp_total": 1508.1,
+    "whatsapp_mtd": 51524.8
+   },
+   "production": {
+    "matieres_premieres": {},
+    "total_production": {},
+    "ces_mills": {},
+    "fuel_mills": {},
+    "debit_broyeur": {},
+    "temps_broyage": {},
+    "total_matieres": {},
+    "stock_mp": {
+     "clinker": {
+      "recu": 0.0,
+      "stock": 92739.4750000012,
+      "autonomie": 42.15430681818236
+     },
+     "gypse": {
+      "recu": 0.0,
+      "stock": 17238.24130000009,
+      "autonomie": 34.476482600000175
+     },
+     "argile_calcinee": {
+      "recu": 0.0,
+      "stock": 0.0,
+      "autonomie": 0.0
+     },
+     "pouzzolane": {
+      "recu": 0.0,
+      "stock": 10.0,
+      "autonomie": 0.0
+     },
+     "granite": {
+      "recu": 0.0,
+      "stock": 6358.075000000081,
+      "autonomie": 7.064527777777868
+     },
+     "calcaire": {
+      "recu": 0.0,
+      "stock": 0.0,
+      "autonomie": 0.0
+     },
+     "laitier": {
+      "recu": 0.0,
+      "stock": 0.0,
+      "autonomie": 0.0
+     }
+    },
+    "arrets_broyeur": {
+     "non_planifie": null,
+     "causes_externes": 2.0,
+     "total": 18.0,
+     "planifie": 16.0
+    },
+    "performance": {
+     "trg_pct": 0.0,
+     "cu_pct": 0.0,
+     "dispo_nette_pct": 1.0
+    }
+   },
+   "quality": {},
+   "faits_marquants": [
+    "06h00-00h00 : Arrêt broyeur pour maintenance hebdomadaire"
+   ],
+   "stocks": {
+    "SILO 1 (CPJ 42,5)": 3464.0,
+    "SILO 2 (CPA 52,5)": 2776.0,
+    "total_disponible": 6240.0,
+    "TOTAL DISPONIBLE": 6240.0
+   },
+   "receptions_mp": {},
+   "computed": {}
+  }
+ },
+ "2026-12-01": {
+  "DEX 1": {
+   "date": "2026-12-01",
+   "site": "DEX 1",
+   "source_pdf": "SCCI1_RPJ_01122026.pdf",
+   "expedition": {
+    "total_sacs": 1073.0,
+    "total_vracs": 0.0,
+    "total_big_bag": 0.0,
+    "total_jour": 1073.0,
+    "MC 12.5": {
+     "sacs": 0.0,
+     "vracs": 0.0,
+     "big_bag": 0.0
+    },
+    "CPJ 32.5": {
+     "sacs": 701.0,
+     "vracs": 0.0,
+     "big_bag": 0.0
+    },
+    "CPJ 42.5": {
+     "sacs": 372.0,
+     "vracs": 0.0,
+     "big_bag": 0.0
+    },
+    "CPA 42.5": {
+     "sacs": 0.0,
+     "vracs": 0.0,
+     "big_bag": 0.0
+    },
+    "CPA 52.5": {
+     "sacs": 0.0,
+     "vracs": 0.0,
+     "big_bag": 0.0
+    },
+    "CHF": {
+     "sacs": 0.0,
+     "vracs": 0.0,
+     "big_bag": 0.0
+    },
+    "whatsapp_total": 1073.0,
+    "whatsapp_mtd": 1073.0
+   },
+   "production": {
+    "matieres_premieres": {
+     "clinker": {
+      "CPJ 32.5": 503.34,
+      "CPJ 42.5": 140.13,
+      "Total": 643.46
+     },
+     "gypse": {
+      "CPJ 32.5": 53.72,
+      "CPJ 42.5": 11.77,
+      "Total": 65.49
+     },
+     "granite": {
+      "CPJ 32.5": 442.97,
+      "CPJ 42.5": 54.42,
+      "Total": 497.39
+     },
+     "laitier": {
+      "CPJ 32.5": 63.28,
+      "CPJ 42.5": 27.21,
+      "Total": 90.49
+     }
+    },
+    "total_production": {
+     "CPJ 32.5": {
+      "Mills": 1063.31
+     },
+     "CPJ 42.5": {
+      "Mills": 233.52
+     },
+     "Total": {
+      "Mills": 1296.83
+     }
+    },
+    "ces_mills": {
+     "CPJ 32.5": {
+      "A": 38.43,
+      "B": null,
+      "Mills": 38.43
+     },
+     "CPJ 42.5": {
+      "A": 48.82,
+      "B": null,
+      "Mills": 48.82
+     },
+     "CPA 42.5": {
+      "A": null,
+      "B": null,
+      "Mills": null
+     },
+     "CPA 52.5": {
+      "A": null,
+      "B": null,
+      "Mills": null
+     },
+     "CHF": {
+      "A": null,
+      "B": null,
+      "Mills": null
+     },
+     "Total": {
+      "Mills": 40.3
+     }
+    },
+    "fuel_mills": {
+     "CPJ 32.5": {
+      "A": 2.79,
+      "B": null,
+      "Mills": 2.79
+     },
+     "CPJ 42.5": {
+      "A": 3.62,
+      "B": null,
+      "Mills": 3.62
+     },
+     "CPA 42.5": {
+      "A": null,
+      "B": null,
+      "Mills": null
+     },
+     "CPA 52.5": {
+      "A": null,
+      "B": null,
+      "Mills": null
+     },
+     "CHF": {
+      "A": null,
+      "B": null,
+      "Mills": null
+     },
+     "Total": {
+      "Mills": 2.94
+     }
+    },
+    "debit_broyeur": {
+     "CPJ 32.5": {
+      "A": 79.85,
+      "B": null,
+      "Mills": 79.85
+     },
+     "CPJ 42.5": {
+      "A": 74.53,
+      "B": null,
+      "Mills": 74.53
+     },
+     "CPA 42.5": {
+      "A": null,
+      "B": null,
+      "Mills": null
+     },
+     "CPA 52.5": {
+      "A": null,
+      "B": null,
+      "Mills": null
+     },
+     "CHF": {
+      "A": null,
+      "B": null,
+      "Mills": null
+     },
+     "Total": {
+      "Mills": 78.83
+     }
+    },
+    "temps_broyage": {
+     "CPJ 32.5": {
+      "A": 13.32,
+      "B": 0.0,
+      "Mills": 13.32
+     },
+     "CPJ 42.5": {
+      "A": 3.13,
+      "B": 0.0,
+      "Mills": 3.13
+     },
+     "CPA 42.5": {
+      "A": 0.0,
+      "B": 0.0,
+      "Mills": 0.0
+     },
+     "CPA 52.5": {
+      "A": 0.0,
+      "B": 0.0,
+      "Mills": 0.0
+     },
+     "CHF": {
+      "A": 0.0,
+      "B": 0.0,
+      "Mills": 0.0
+     },
+     "Total": {
+      "Mills": 16.45
+     }
+    },
+    "total_matieres": {
+     "production": 1296.83,
+     "total": 1296.83,
+     "ces": 40.3,
+     "fuel": 2.94,
+     "debit": 78.83,
+     "temps": 16.45,
+     "clinker": 643.46,
+     "gypse": 65.49,
+     "granite": 497.39,
+     "laitier": 90.49
+    },
+    "arrets_broyeur": {
+     "non_planifie": 5,
+     "causes_externes": 9.42,
+     "total": 13.55,
+     "planifie": 0
+    },
+    "performance": {
+     "trg_pct": 0.9064,
+     "cu_pct": 0.686,
+     "dispo_nette_pct": 0.8623
+    },
+    "adjuvants": {
+     "sika_l": {
+      "CPJ 32.5|A": 425.32,
+      "CPA 42.5|A": 93.41,
+      "Total|T": 518.73
+     }
+    },
+    "stock_mp": {
+     "clinker": {
+      "recu": 0,
+      "stock": 37624.3,
+      "autonomie": 34.83731481481482
+     },
+     "gypse": {
+      "recu": 0,
+      "stock": 1476.17,
+      "autonomie": 16.40188888888889
+     },
+     "argile_calcinee": {
+      "recu": 0,
+      "stock": 0,
+      "autonomie": 0
+     },
+     "pouzzolane": {
+      "recu": 0,
+      "stock": 0,
+      "autonomie": 0
+     },
+     "granite": {
+      "recu": 0,
+      "stock": 2016.7799999999997,
+      "autonomie": 3.734777777777777
+     },
+     "calcaire": {
+      "recu": 0,
+      "stock": 0,
+      "autonomie": 0
+     },
+     "laitier": {
+      "recu": 0,
+      "stock": 0,
+      "autonomie": null
+     }
+    }
+   },
+   "quality": {
+    "Broyeur A": {
+     "CPJ 32.5": {
+      "refus_45u": 10.02,
+      "so3": 2.46,
+      "blaine": 3655.0,
+      "k_c": "47,3%"
+     },
+     "CPJ 42.5": {
+      "refus_45u": 11.1,
+      "blaine": 3563.0,
+      "k_c": "60,0%"
+     }
+    }
+   },
+   "faits_marquants": [
+    "1 • Réceptions matières : Clinker : 0,0 t ; Gypse : 0,0 t ; Pz : 0,0 t ; Granite : 0,0 t ; Laitier 0,0 t ; Calcaire : 0t",
+    "2 • 06h00 à 24h00 : Broyeur B à l’arrêt pour Interconnexion au site 2."
+   ],
+   "stocks": {
+    "total_disponible": 8216.1,
+    "TOTAL DISPONIBLE": 8216.1,
+    "Silo 1 (CPJ 42,5)": 1815.65,
+    "Silo 2 (CPJ 32,5)": 2632.17,
+    "Silo 3 (CPJ 32,5)": 1800.0,
+    "Silo 4 (CPJ 42,5)": 1968.26
+   },
+   "receptions_mp": {
+    "clinker": 0.0,
+    "gypse": 0.0,
+    "pouzzolane": 0.0,
+    "granite": 0.0,
+    "laitier": 0.0,
+    "calcaire": 0.0
+   },
+   "computed": {
+    "CES_Site": 40.3,
+    "Debit_Site": 78.83
+   }
+  },
+  "DEX 2": {
+   "date": "2026-12-01",
+   "site": "DEX 2",
+   "source_pdf": "SCCI 2_RPJ_01122026.pdf",
+   "expedition": {
+    "total_sacs": 2909.0,
+    "total_vracs": 53.38,
+    "total_big_bag": 0.0,
+    "total_jour": 2962.38,
+    "MC 12.5": {
+     "sacs": 0.0,
+     "vracs": 0.0,
+     "big_bag": 0.0
+    },
+    "CPJ 32.5": {
+     "sacs": 0.0,
+     "vracs": 0.0,
+     "big_bag": 0.0
+    },
+    "CPJ 42.5": {
+     "sacs": 1128.0,
+     "vracs": 0.0,
+     "big_bag": 0.0
+    },
+    "CPA 42.5": {
+     "sacs": 0.0,
+     "vracs": 53.38,
+     "big_bag": 0.0
+    },
+    "CPA 52.5": {
+     "sacs": 1781.0,
+     "vracs": 0.0,
+     "big_bag": 0.0
+    },
+    "CHF": {
+     "sacs": 0.0,
+     "vracs": 0.0,
+     "big_bag": 0.0
+    },
+    "whatsapp_total": 2962.38,
+    "whatsapp_mtd": 2962.38
+   },
+   "production": {
+    "matieres_premieres": {
+     "clinker": {
+      "CPA 52.5": 2099.5,
+      "Total": 2099.5
+     },
+     "gypse": {
+      "CPA 52.5": 131.2,
+      "Total": 131.2
+     },
+     "granite": {
+      "CPA 52.5": 393.68,
+      "Total": 393.68
+     }
+    },
+    "total_production": {
+     "CPA 52.5": {
+      "Mills": 2624.38
+     },
+     "Total": {
+      "Mills": 2624.38
+     }
+    },
+    "ces_mills": {
+     "CPA 52.5": {
+      "Mills": 32.77
+     },
+     "Total": {
+      "Mills": 32.77
+     }
+    },
+    "fuel_mills": {
+     "CPA 52.5": {
+      "Mills": 0.0
+     },
+     "Total": {
+      "Mills": 0.0
+     }
+    },
+    "debit_broyeur": {
+     "CPA 52.5": {
+      "Mills": 130.67
+     },
+     "Total": {
+      "Mills": 130.67
+     }
+    },
+    "temps_broyage": {
+     "CPA 52.5": {
+      "Mills": 20.08
+     },
+     "Total": {
+      "Mills": 20.08
+     }
+    },
+    "total_matieres": {
+     "production": 2624.38,
+     "total": 2624.38,
+     "ces": 32.77,
+     "fuel": 0.0,
+     "debit": 130.67,
+     "temps": 20.08,
+     "clinker": 2099.5,
+     "gypse": 131.2,
+     "granite": 393.68
+    },
+    "arrets_broyeur": {
+     "non_planifie": null,
+     "causes_externes": 5.900000000000002,
+     "total": 9.916666666666668,
+     "planifie": 0
+    },
+    "performance": {
+     "trg_pct": 0.8706050473454542,
+     "cu_pct": 0.6694444444444444,
+     "dispo_nette_pct": 0.8661111111111112
+    },
+    "adjuvants": {
+     "biolatex_l": {
+      "CPA 52.5": 1180,
+      "Total|T": 1180
+     }
+    },
+    "stock_mp": {
+     "clinker": {
+      "recu": 0,
+      "stock": 90639.9750000012,
+      "autonomie": 41.19998863636418
+     },
+     "gypse": {
+      "recu": 0,
+      "stock": 17107.041300000106,
+      "autonomie": 34.21408260000021
+     },
+     "argile_calcinee": {
+      "recu": 0,
+      "stock": 0,
+      "autonomie": 0
+     },
+     "pouzzolane": {
+      "recu": 0,
+      "stock": 10,
+      "autonomie": 0
+     },
+     "granite": {
+      "recu": 0,
+      "stock": 5847.655000000088,
+      "autonomie": 6.497394444444542
+     },
+     "calcaire": {
+      "recu": 0,
+      "stock": 0,
+      "autonomie": 0
+     },
+     "laitier": {
+      "recu": 0,
+      "stock": 0,
+      "autonomie": 0
+     }
+    }
+   },
+   "quality": {
+    "Broyeur": {
+     "CPA 52.5": {
+      "refus_45u": 3.67,
+      "so3": 2.6,
+      "blaine": 4053.8,
+      "paf": 2.03,
+      "k_c": "80,0%"
+     }
+    }
+   },
+   "faits_marquants": [
+    "1 00h00-05h32 : Broyeur à l’arrêt pour bon niveau des silos"
+   ],
+   "stocks": {
+    "SILO 1 (CPJ 42,5)": 2356.0,
+    "SILO 2 (CPA 52,5)": 3332.0,
+    "total_disponible": 5688.0,
+    "TOTAL DISPONIBLE": 5688.0
+   },
+   "receptions_mp": {},
+   "computed": {
+    "CES_Site": 32.77,
+    "Debit_Site": 130.67
+   }
+  }
+ },
+ "2026-12-02": {
+  "DEX 1": {
+   "date": "2026-12-02",
+   "site": "DEX 1",
+   "source_pdf": "SCCI1_RPJ_02122026.pdf",
+   "expedition": {
+    "total_sacs": 770.0,
+    "total_vracs": 0.0,
+    "total_big_bag": 0.0,
+    "total_jour": 770.0,
+    "MC 12.5": {
+     "sacs": 0.0,
+     "vracs": 0.0,
+     "big_bag": 0.0
+    },
+    "CPJ 32.5": {
+     "sacs": 355.0,
+     "vracs": 0.0,
+     "big_bag": 0.0
+    },
+    "CPJ 42.5": {
+     "sacs": 415.0,
+     "vracs": 0.0,
+     "big_bag": 0.0
+    },
+    "CPA 42.5": {
+     "sacs": 0.0,
+     "vracs": 0.0,
+     "big_bag": 0.0
+    },
+    "CPA 52.5": {
+     "sacs": 0.0,
+     "vracs": 0.0,
+     "big_bag": 0.0
+    },
+    "CHF": {
+     "sacs": 0.0,
+     "vracs": 0.0,
+     "big_bag": 0.0
+    },
+    "whatsapp_total": 770.0,
+    "whatsapp_mtd": 1843.0
+   },
+   "production": {
+    "matieres_premieres": {
+     "clinker": {
+      "CPJ 32.5": 425.53,
+      "CPJ 42.5": 477.82,
+      "Total": 903.36
+     },
+     "gypse": {
+      "CPJ 32.5": 44.68,
+      "CPJ 42.5": 40.2,
+      "Total": 84.88
+     },
+     "granite": {
+      "CPJ 32.5": 363.22,
+      "CPJ 42.5": 187.45,
+      "Total": 550.66
+     },
+     "laitier": {
+      "CPJ 32.5": 57.38,
+      "CPJ 42.5": 93.72,
+      "Total": 151.1
+     }
+    },
+    "total_production": {
+     "CPJ 32.5": {
+      "Mills": 890.82
+     },
+     "CPJ 42.5": {
+      "Mills": 799.19
+     },
+     "Total": {
+      "Mills": 1690.0
+     }
+    },
+    "ces_mills": {
+     "CPJ 32.5": {
+      "A": 36.1,
+      "B": null,
+      "Mills": 36.1
+     },
+     "CPJ 42.5": {
+      "A": 41.52,
+      "B": null,
+      "Mills": 41.52
+     },
+     "CPA 42.5": {
+      "A": null,
+      "B": null,
+      "Mills": null
+     },
+     "CPA 52.5": {
+      "A": null,
+      "B": null,
+      "Mills": null
+     },
+     "CHF": {
+      "A": null,
+      "B": null,
+      "Mills": null
+     },
+     "Total": {
+      "Mills": 38.66
+     }
+    },
+    "fuel_mills": {
+     "CPJ 32.5": {
+      "A": 2.66,
+      "B": null,
+      "Mills": 2.66
+     },
+     "CPJ 42.5": {
+      "A": 2.5,
+      "B": null,
+      "Mills": 2.5
+     },
+     "CPA 42.5": {
+      "A": null,
+      "B": null,
+      "Mills": null
+     },
+     "CPA 52.5": {
+      "A": null,
+      "B": null,
+      "Mills": null
+     },
+     "CHF": {
+      "A": null,
+      "B": null,
+      "Mills": null
+     },
+     "Total": {
+      "Mills": 2.58
+     }
+    },
+    "debit_broyeur": {
+     "CPJ 32.5": {
+      "A": 81.23,
+      "B": null,
+      "Mills": 81.23
+     },
+     "CPJ 42.5": {
+      "A": 77.47,
+      "B": null,
+      "Mills": 77.47
+     },
+     "CPA 42.5": {
+      "A": null,
+      "B": null,
+      "Mills": null
+     },
+     "CPA 52.5": {
+      "A": null,
+      "B": null,
+      "Mills": null
+     },
+     "CHF": {
+      "A": null,
+      "B": null,
+      "Mills": null
+     },
+     "Total": {
+      "Mills": 79.41
+     }
+    },
+    "temps_broyage": {},
+    "total_matieres": {
+     "production": 1690.0,
+     "total": 1690.0,
+     "ces": 38.66,
+     "fuel": 2.58,
+     "debit": 79.41,
+     "temps": 21.28,
+     "clinker": 903.36,
+     "gypse": 84.88,
+     "granite": 550.66,
+     "laitier": 151.1
+    },
+    "arrets_broyeur": {
+     "non_planifie": 5,
+     "causes_externes": 9.42,
+     "total": 13.55,
+     "planifie": 0
+    },
+    "performance": {
+     "trg_pct": 0.9803,
+     "cu_pct": 0.9608,
+     "dispo_nette_pct": 0.9258
+    },
+    "adjuvants": {
+     "sika_l": {
+      "CPJ 32.5|A": 356.33,
+      "CPA 42.5|A": 319.68,
+      "Total|T": 676.01
+     }
+    },
+    "stock_mp": {
+     "clinker": {
+      "recu": 0,
+      "stock": 36720.95,
+      "autonomie": 17.000439814814815
+     },
+     "gypse": {
+      "recu": 0,
+      "stock": 1391.28,
+      "autonomie": 7.729333333333333
+     },
+     "argile_calcinee": {
+      "recu": 0,
+      "stock": 0,
+      "autonomie": 0
+     },
+     "pouzzolane": {
+      "recu": 0,
+      "stock": 0,
+      "autonomie": 0
+     },
+     "granite": {
+      "recu": 0,
+      "stock": 1466.12,
+      "autonomie": 1.3575185185185183
+     },
+     "calcaire": {
+      "recu": 0,
+      "stock": 0,
+      "autonomie": 0
+     },
+     "laitier": {
+      "recu": 0,
+      "stock": 0,
+      "autonomie": null
+     }
+    }
+   },
+   "quality": {
+    "Broyeur A": {
+     "CPJ 32.5": {
+      "refus_45u": 9.52,
+      "so3": 2.48,
+      "blaine": 3699.33,
+      "k_c": "47,8%"
+     },
+     "CPJ 42.5": {
+      "refus_45u": 10.18,
+      "so3": 2.58,
+      "blaine": 3664.2,
+      "k_c": "59,8%"
+     }
+    }
+   },
+   "faits_marquants": [
+    "1 • Réceptions matières : Clinker : 0,0 t ; Gypse : 0,0 t ; Pz : 0,0 t ; Granite : 0,0 t ; Laitier 0,0 t ; Calcaire : 0t",
+    "2 • 06h00 à 24h00 : Broyeur B à l’arrêt pour Interconnexion au site 2."
+   ],
+   "stocks": {
+    "total_disponible": 9337.8,
+    "TOTAL DISPONIBLE": 9337.8,
+    "Silo 1 (CPJ 42,5)": 2333.48,
+    "Silo 2 (CPJ 32,5)": 2424.78,
+    "Silo 3 (CPJ 32,5)": 2544.78,
+    "Silo 4 (CPJ 42,5)": 2034.78
+   },
+   "receptions_mp": {
+    "clinker": 0.0,
+    "gypse": 0.0,
+    "pouzzolane": 0.0,
+    "granite": 0.0,
+    "laitier": 0.0,
+    "calcaire": 0.0
+   },
+   "computed": {
+    "CES_Site": 38.66,
+    "Debit_Site": 79.41
+   }
+  },
+  "DEX 2": {
+   "date": "2026-12-02",
+   "site": "DEX 2",
+   "source_pdf": "SCCI 2_RPJ_02122026.pdf",
+   "expedition": {
+    "total_sacs": 1775.0,
+    "total_vracs": 43.62,
+    "total_big_bag": 0.0,
+    "total_jour": 1818.62,
+    "MC 12.5": {
+     "sacs": 0.0,
+     "vracs": 0.0,
+     "big_bag": 0.0
+    },
+    "CPJ 32.5": {
+     "sacs": 0.0,
+     "vracs": 0.0,
+     "big_bag": 0.0
+    },
+    "CPJ 42.5": {
+     "sacs": 670.0,
+     "vracs": 0.0,
+     "big_bag": 0.0
+    },
+    "CPA 42.5": {
+     "sacs": 0.0,
+     "vracs": 43.62,
+     "big_bag": 0.0
+    },
+    "CPA 52.5": {
+     "sacs": 1105.0,
+     "vracs": 0.0,
+     "big_bag": 0.0
+    },
+    "CHF": {
+     "sacs": 0.0,
+     "vracs": 0.0,
+     "big_bag": 0.0
+    },
+    "whatsapp_total": 1818.62,
+    "whatsapp_mtd": 4781.0
+   },
+   "production": {
+    "matieres_premieres": {
+     "clinker": {
+      "CPJ 42.5": 1175.2,
+      "CPA 52.5": 554.75,
+      "Total": 1729.95
+     },
+     "gypse": {
+      "CPJ 42.5": 101.66,
+      "CPA 52.5": 34.65,
+      "Total": 136.31
+     },
+     "granite": {
+      "CPJ 42.5": 757.75,
+      "CPA 52.5": 104.0,
+      "Total": 861.75
+     }
+    },
+    "total_production": {
+     "CPJ 42.5": {
+      "Mills": 2034.61
+     },
+     "CPA 52.5": {
+      "Mills": 693.4
+     },
+     "Total": {
+      "Mills": 2728.01
+     }
+    },
+    "ces_mills": {
+     "CPJ 42.5": {
+      "Mills": 31.49
+     },
+     "CPA 52.5": {
+      "Mills": 33.18
+     },
+     "Total": {
+      "Mills": 31.92
+     }
+    },
+    "fuel_mills": {
+     "CPJ 42.5": {
+      "Mills": 0.0
+     },
+     "CPA 52.5": {
+      "Mills": 0.0
+     },
+     "Total": {
+      "Mills": 0.0
+     }
+    },
+    "debit_broyeur": {
+     "CPJ 42.5": {
+      "Mills": 131.55
+     },
+     "CPA 52.5": {
+      "Mills": 128.8
+     },
+     "Total": {
+      "Mills": 130.84
+     }
+    },
+    "temps_broyage": {
+     "CPJ 42.5": {
+      "Mills": 15.47
+     },
+     "CPA 52.5": {
+      "Mills": 5.38
+     },
+     "Total": {
+      "Mills": 20.85
+     }
+    },
+    "total_matieres": {
+     "production": 2728.01,
+     "total": 2728.01,
+     "ces": 31.92,
+     "fuel": 0.0,
+     "debit": 130.84,
+     "temps": 20.85,
+     "clinker": 1729.95,
+     "gypse": 136.31,
+     "granite": 861.75
+    },
+    "arrets_broyeur": {
+     "non_planifie": null,
+     "causes_externes": 3.1499999999999986,
+     "total": 3.1499999999999986,
+     "planifie": 0
+    },
+    "performance": {
+     "trg_pct": 0.9467382323825828,
+     "cu_pct": 0.86875,
+     "dispo_nette_pct": 1
+    },
+    "adjuvants": {
+     "biolatex_l": {
+      "CPA 52.5": 432,
+      "CPJ 42.5": 1268,
+      "Total|T": 1700
+     }
+    },
+    "stock_mp": {
+     "clinker": {
+      "recu": 0,
+      "stock": 88910.02500000101,
+      "autonomie": 40.41364772727319
+     },
+     "gypse": {
+      "recu": 0,
+      "stock": 16970.73130000011,
+      "autonomie": 33.941462600000214
+     },
+     "argile_calcinee": {
+      "recu": 0,
+      "stock": 0,
+      "autonomie": 0
+     },
+     "pouzzolane": {
+      "recu": 0,
+      "stock": 10,
+      "autonomie": 0
+     },
+     "granite": {
+      "recu": 0,
+      "stock": 4985.905000000088,
+      "autonomie": 5.539894444444542
+     },
+     "calcaire": {
+      "recu": 0,
+      "stock": 0,
+      "autonomie": 0
+     },
+     "laitier": {
+      "recu": 0,
+      "stock": 0,
+      "autonomie": 0
+     }
+    }
+   },
+   "quality": {
+    "Broyeur": {
+     "CPJ 42.5": {
+      "refus_45u": 5.66,
+      "so3": 2.81,
+      "blaine": 4029.29,
+      "paf": 2.49,
+      "k_c": "57,0%"
+     },
+     "CPA 52.5": {
+      "refus_45u": 3.7,
+      "so3": 2.97,
+      "blaine": 4003.0,
+      "paf": 1.69,
+      "k_c": "80,0%"
+     }
+    }
+   },
+   "faits_marquants": [
+    "1 13h17-15h59 : Broyeur à l’arrêt pour coupure CIE"
+   ],
+   "stocks": {
+    "SILO 1 (CPJ 42,5)": 3756.0,
+    "SILO 2 (CPA 52,5)": 3076.0,
+    "total_disponible": 6832.0,
+    "TOTAL DISPONIBLE": 6832.0
+   },
+   "receptions_mp": {},
+   "computed": {
+    "CES_Site": 31.92,
+    "Debit_Site": 130.84
+   }
+  }
+ },
+ "2026-12-03": {
+  "DEX 1": {
+   "date": "2026-12-03",
+   "site": "DEX 1",
+   "source_pdf": "SCCI1_RPJ_03122026.pdf",
+   "expedition": {
+    "total_sacs": 1095.0,
+    "total_vracs": 0.0,
+    "total_big_bag": 0.0,
+    "total_jour": 1095.0,
+    "MC 12.5": {
+     "sacs": 0.0,
+     "vracs": 0.0,
+     "big_bag": 0.0
+    },
+    "CPJ 32.5": {
+     "sacs": 800.0,
+     "vracs": 0.0,
+     "big_bag": 0.0
+    },
+    "CPJ 42.5": {
+     "sacs": 295.0,
+     "vracs": 0.0,
+     "big_bag": 0.0
+    },
+    "CPA 42.5": {
+     "sacs": 0.0,
+     "vracs": 0.0,
+     "big_bag": 0.0
+    },
+    "CPA 52.5": {
+     "sacs": 0.0,
+     "vracs": 0.0,
+     "big_bag": 0.0
+    },
+    "CHF": {
+     "sacs": 0.0,
+     "vracs": 0.0,
+     "big_bag": 0.0
+    },
+    "whatsapp_total": 1095.0,
+    "whatsapp_mtd": 2938.0
+   },
+   "production": {
+    "matieres_premieres": {},
+    "total_production": {},
+    "ces_mills": {
+     "CPJ 32.5": {
+      "A": null,
+      "B": null,
+      "Mills": null
+     },
+     "CPJ 42.5": {
+      "A": null,
+      "B": null,
+      "Mills": null
+     },
+     "CPA 42.5": {
+      "A": null,
+      "B": null,
+      "Mills": null
+     },
+     "CPA 52.5": {
+      "A": null,
+      "B": null,
+      "Mills": null
+     },
+     "CHF": {
+      "A": null,
+      "B": null,
+      "Mills": null
+     }
+    },
+    "fuel_mills": {
+     "CPJ 32.5": {
+      "A": null,
+      "B": null,
+      "Mills": null
+     },
+     "CPJ 42.5": {
+      "A": null,
+      "B": null,
+      "Mills": null
+     },
+     "CPA 42.5": {
+      "A": null,
+      "B": null,
+      "Mills": null
+     },
+     "CPA 52.5": {
+      "A": null,
+      "B": null,
+      "Mills": null
+     },
+     "CHF": {
+      "A": null,
+      "B": null,
+      "Mills": null
+     }
+    },
+    "debit_broyeur": {
+     "CPJ 32.5": {
+      "A": null,
+      "B": null,
+      "Mills": null
+     },
+     "CPJ 42.5": {
+      "A": null,
+      "B": null,
+      "Mills": null
+     },
+     "CPA 42.5": {
+      "A": null,
+      "B": null,
+      "Mills": null
+     },
+     "CPA 52.5": {
+      "A": null,
+      "B": null,
+      "Mills": null
+     },
+     "CHF": {
+      "A": null,
+      "B": null,
+      "Mills": null
+     }
+    },
+    "temps_broyage": {
+     "CPJ 32.5": {
+      "A": 0.0,
+      "B": 0.0,
+      "Mills": 0.0
+     },
+     "CPA 52.5": {
+      "A": 0.0,
+      "B": 0.0,
+      "Mills": 0.0
+     },
+     "CHF": {
+      "A": 0.0,
+      "B": 0.0,
+      "Mills": 0.0
+     }
+    },
+    "total_matieres": {}
+   },
+   "quality": {},
+   "faits_marquants": [
+    "1 • Réceptions matières : Clinker : 0,0 t ; Gypse : 0,0 t ; Pz : 0,0 t ; Granite : 0,0 t ; Laitier 0,0 t ; Calcaire : 0t",
+    "2 • 06h00 à 06h00 : Broyeur A à l’arrêt pour Inspection et Entretien",
+    "• 06h00 à 06h00 : Broyeur B à l’arrêt pour Interconnexion au site 2."
+   ],
+   "stocks": {
+    "total_disponible": 8101.3,
+    "TOTAL DISPONIBLE": 8101.3,
+    "Silo 1 (CPJ 42,5)": 1786.96,
+    "Silo 2 (CPJ 32,5)": 1746.52,
+    "Silo 3 (CPJ 32,5)": 2533.04,
+    "Silo 4 (CPJ 42,5)": 2034.78
+   },
+   "receptions_mp": {
+    "clinker": 0.0,
+    "gypse": 0.0,
+    "pouzzolane": 0.0,
+    "granite": 0.0,
+    "laitier": 0.0,
+    "calcaire": 0.0
+   },
+   "computed": {}
+  },
+  "DEX 2": {
+   "date": "2026-12-03",
+   "site": "DEX 2",
+   "source_pdf": "SCCI 2_RPJ_03122026.pdf",
+   "expedition": {
+    "total_sacs": 1845.0,
+    "total_vracs": 0.0,
+    "total_big_bag": 0.0,
+    "total_jour": 1845.0,
+    "MC 12.5": {
+     "sacs": 0.0,
+     "vracs": 0.0,
+     "big_bag": 0.0
+    },
+    "CPJ 32.5": {
+     "sacs": 0.0,
+     "vracs": 0.0,
+     "big_bag": 0.0
+    },
+    "CPJ 42.5": {
+     "sacs": 767.0,
+     "vracs": 0.0,
+     "big_bag": 0.0
+    },
+    "CPA 42.5": {
+     "sacs": 33.0,
+     "vracs": 0.0,
+     "big_bag": 0.0
+    },
+    "CPA 52.5": {
+     "sacs": 1045.0,
+     "vracs": 0.0,
+     "big_bag": 0.0
+    },
+    "CHF": {
+     "sacs": 0.0,
+     "vracs": 0.0,
+     "big_bag": 0.0
+    },
+    "whatsapp_total": 1845.0,
+    "whatsapp_mtd": 6626.0
+   },
+   "production": {
+    "matieres_premieres": {
+     "clinker": {
+      "CPA 52.5": 951.3,
+      "Total": 951.3
+     },
+     "gypse": {
+      "CPA 52.5": 59.46,
+      "Total": 59.46
+     },
+     "granite": {
+      "CPA 52.5": 178.08,
+      "Total": 178.08
+     }
+    },
+    "total_production": {
+     "CPA 52.5": {
+      "Mills": 1188.84
+     },
+     "Total": {
+      "Mills": 1188.84
+     }
+    },
+    "ces_mills": {
+     "CPA 52.5": {
+      "Mills": 34.88
+     },
+     "Total": {
+      "Mills": 34.88
+     }
+    },
+    "fuel_mills": {
+     "CPA 52.5": {
+      "Mills": 0.0
+     },
+     "Total": {
+      "Mills": 0.0
+     }
+    },
+    "debit_broyeur": {
+     "CPA 52.5": {
+      "Mills": 129.46
+     },
+     "Total": {
+      "Mills": 129.46
+     }
+    },
+    "temps_broyage": {
+     "CPA 52.5": {
+      "Mills": 9.18
+     },
+     "Total": {
+      "Mills": 9.18
+     }
+    },
+    "total_matieres": {
+     "production": 1188.84,
+     "total": 1188.84,
+     "ces": 34.88,
+     "fuel": 0.0,
+     "debit": 129.46,
+     "temps": 9.18,
+     "clinker": 951.3,
+     "gypse": 59.46,
+     "granite": 178.08
+    }
+   },
+   "quality": {
+    "Broyeur": {
+     "CPA 52.5": {
+      "refus_45u": 3.83,
+      "so3": 2.59,
+      "blaine": 4015.25,
+      "paf": 1.93,
+      "k_c": "80,0%"
+     }
+    }
+   },
+   "faits_marquants": [
+    "10h52-11h35 : Arrêt broyeur dû à un déport sur la bande 1621BC01 2 15h01-16h00 : Coupure CIE 16h00-02h53 : Arrêt du broyeur pour bon niveau des silos ciments"
+   ],
+   "stocks": {
+    "SILO 1 (CPJ 42,5)": 3012.0,
+    "SILO 2 (CPA 52,5)": 2996.0,
+    "total_disponible": 6008.0,
+    "TOTAL DISPONIBLE": 6008.0
+   },
+   "receptions_mp": {},
+   "computed": {
+    "CES_Site": 34.88,
+    "Debit_Site": 129.46
+   }
+  }
+ },
+ "2026-12-04": {
+  "DEX 1": {
+   "date": "2026-12-04",
+   "site": "DEX 1",
+   "source_pdf": "SCCI1_RPJ_041226.pdf",
+   "expedition": {
+    "total_sacs": 910.0,
+    "total_vracs": 48.16,
+    "total_big_bag": 0.0,
+    "total_jour": 958.16,
+    "MC 12.5": {
+     "sacs": 0.0,
+     "vracs": 0.0,
+     "big_bag": 0.0
+    },
+    "CPJ 32.5": {
+     "sacs": 395.0,
+     "vracs": 0.0,
+     "big_bag": 0.0
+    },
+    "CPJ 42.5": {
+     "sacs": 515.0,
+     "vracs": 48.16,
+     "big_bag": 0.0
+    },
+    "CPA 42.5": {
+     "sacs": 0.0,
+     "vracs": 0.0,
+     "big_bag": 0.0
+    },
+    "CPA 52.5": {
+     "sacs": 0.0,
+     "vracs": 0.0,
+     "big_bag": 0.0
+    },
+    "CHF": {
+     "sacs": 0.0,
+     "vracs": 0.0,
+     "big_bag": 0.0
+    },
+    "whatsapp_total": 958.16,
+    "whatsapp_mtd": 3896.16
+   },
+   "production": {
+    "matieres_premieres": {
+     "clinker": {
+      "CPJ 32.5": 267.93,
+      "CPJ 42.5": 599.73,
+      "Total": 867.66
+     },
+     "gypse": {
+      "CPJ 32.5": 28.79,
+      "CPJ 42.5": 50.46,
+      "Total": 79.25
+     },
+     "granite": {
+      "CPJ 32.5": 241.56,
+      "CPJ 42.5": 235.11,
+      "Total": 476.68
+     },
+     "laitier": {
+      "CPJ 32.5": 34.51,
+      "CPJ 42.5": 117.56,
+      "Total": 152.07
+     }
+    },
+    "total_production": {
+     "CPJ 32.5": {
+      "Mills": 572.79
+     },
+     "CPJ 42.5": {
+      "Mills": 1002.86
+     },
+     "Total": {
+      "Mills": 1575.65
+     }
+    },
+    "ces_mills": {
+     "CPJ 32.5": {
+      "A": 37.94,
+      "B": null,
+      "Mills": 37.94
+     },
+     "CPJ 42.5": {
+      "A": 40.4,
+      "B": null,
+      "Mills": 40.4
+     },
+     "CPA 42.5": {
+      "A": null,
+      "B": null,
+      "Mills": null
+     },
+     "CPA 52.5": {
+      "A": null,
+      "B": null,
+      "Mills": null
+     },
+     "CHF": {
+      "A": null,
+      "B": null,
+      "Mills": null
+     },
+     "Total": {
+      "Mills": 39.51
+     }
+    },
+    "fuel_mills": {
+     "CPJ 32.5": {
+      "A": 2.51,
+      "B": null,
+      "Mills": 2.51
+     },
+     "CPJ 42.5": {
+      "A": 2.6,
+      "B": null,
+      "Mills": 2.6
+     },
+     "CPA 42.5": {
+      "A": null,
+      "B": null,
+      "Mills": null
+     },
+     "CPA 52.5": {
+      "A": null,
+      "B": null,
+      "Mills": null
+     },
+     "CHF": {
+      "A": null,
+      "B": null,
+      "Mills": null
+     },
+     "Total": {
+      "Mills": 2.57
+     }
+    },
+    "debit_broyeur": {
+     "CPJ 32.5": {
+      "A": 80.67,
+      "B": null,
+      "Mills": 80.67
+     },
+     "CPJ 42.5": {
+      "A": 81.2,
+      "B": null,
+      "Mills": 81.2
+     },
+     "CPA 42.5": {
+      "A": null,
+      "B": null,
+      "Mills": null
+     },
+     "CPA 52.5": {
+      "A": null,
+      "B": null,
+      "Mills": null
+     },
+     "CHF": {
+      "A": null,
+      "B": null,
+      "Mills": null
+     },
+     "Total": {
+      "Mills": 81.01
+     }
+    },
+    "temps_broyage": {
+     "CPJ 32.5": {
+      "A": 7.1,
+      "B": 0.0,
+      "Mills": 7.1
+     },
+     "CPJ 42.5": {
+      "A": 12.35,
+      "B": 0.0,
+      "Mills": 12.35
+     },
+     "CPA 42.5": {
+      "A": 0.0,
+      "B": 0.0,
+      "Mills": 0.0
+     },
+     "CPA 52.5": {
+      "A": 0.0,
+      "B": 0.0,
+      "Mills": 0.0
+     },
+     "CHF": {
+      "A": 0.0,
+      "B": 0.0,
+      "Mills": 0.0
+     },
+     "Total": {
+      "Mills": 19.45
+     }
+    },
+    "total_matieres": {
+     "production": 1575.65,
+     "total": 1575.65,
+     "ces": 39.51,
+     "fuel": 2.57,
+     "debit": 81.01,
+     "temps": 19.45,
+     "clinker": 867.66,
+     "gypse": 79.25,
+     "granite": 476.68,
+     "laitier": 152.07
+    }
+   },
+   "quality": {},
+   "faits_marquants": [
+    "1 • Réceptions matières : Clinker : 0,0 t ; Gypse : 0,0 t ; Pz : 0,0 t ; Granite : 0,0 t ; Laitier :0,0 t ;Calcaire : 0,0 t",
+    "2 • 06h00-10h50 : Broyeur A à l’arrêt pour optimisation",
+    "• 06h00-06h00 : Broyeur B à l’arrêt pour utilisation de l’interconnexion avec le site 2"
+   ],
+   "stocks": {
+    "total_disponible": 8788.0,
+    "TOTAL DISPONIBLE": 8788.0
+   },
+   "receptions_mp": {
+    "clinker": 0.0,
+    "gypse": 0.0,
+    "pouzzolane": 0.0,
+    "granite": 0.0,
+    "laitier": 0.0,
+    "calcaire": 0.0
+   },
+   "computed": {
+    "CES_Site": 39.51,
+    "Debit_Site": 81.01
+   }
+  },
+  "DEX 2": {
+   "date": "2026-12-04",
+   "site": "DEX 2",
+   "source_pdf": "SCCI 2_RPJ_04122026.pdf",
+   "expedition": {
+    "total_sacs": 1381.0,
+    "total_vracs": 602.0,
+    "total_big_bag": 0.0,
+    "total_jour": 1983.0,
+    "MC 12.5": {
+     "sacs": 0.0,
+     "vracs": 0.0,
+     "big_bag": 0.0
+    },
+    "CPJ 32.5": {
+     "sacs": 0.0,
+     "vracs": 0.0,
+     "big_bag": 0.0
+    },
+    "CPJ 42.5": {
+     "sacs": 670.0,
+     "vracs": 0.0,
+     "big_bag": 0.0
+    },
+    "CPA 42.5": {
+     "sacs": 90.0,
+     "vracs": 309.02,
+     "big_bag": 0.0
+    },
+    "CPA 52.5": {
+     "sacs": 621.0,
+     "vracs": 292.98,
+     "big_bag": 0.0
+    },
+    "CHF": {
+     "sacs": 0.0,
+     "vracs": 0.0,
+     "big_bag": 0.0
+    },
+    "whatsapp_total": 1985.0,
+    "whatsapp_mtd": 8609.0
+   },
+   "production": {
+    "matieres_premieres": {
+     "clinker": {
+      "CPJ 42.5": 216.7,
+      "CPA 52.5": 1142.0,
+      "Total": 1358.7
+     },
+     "gypse": {
+      "CPJ 42.5": 19.02,
+      "CPA 52.5": 71.34,
+      "Total": 90.36
+     },
+     "granite": {
+      "CPJ 42.5": 144.43,
+      "CPA 52.5": 214.15,
+      "Total": 358.58
+     }
+    },
+    "total_production": {
+     "CPJ 42.5": {
+      "Mills": 380.15
+     },
+     "CPA 52.5": {
+      "Mills": 1427.49
+     },
+     "Total": {
+      "Mills": 1807.64
+     }
+    },
+    "ces_mills": {
+     "CPJ 42.5": {
+      "Mills": 31.59
+     },
+     "CPA 52.5": {
+      "Mills": 33.45
+     },
+     "Total": {
+      "Mills": 33.06
+     }
+    },
+    "fuel_mills": {
+     "CPJ 42.5": {
+      "Mills": 0.0
+     },
+     "CPA 52.5": {
+      "Mills": 0.0
+     },
+     "Total": {
+      "Mills": 0.0
+     }
+    },
+    "debit_broyeur": {
+     "CPJ 42.5": {
+      "Mills": 133.39
+     },
+     "CPA 52.5": {
+      "Mills": 128.22
+     },
+     "Total": {
+      "Mills": 129.27
+     }
+    },
+    "temps_broyage": {
+     "CPJ 42.5": {
+      "Mills": 2.85
+     },
+     "CPA 52.5": {
+      "Mills": 11.13
+     },
+     "Total": {
+      "Mills": 13.98
+     }
+    },
+    "total_matieres": {
+     "production": 1807.64,
+     "total": 1807.64,
+     "ces": 33.06,
+     "fuel": 0.0,
+     "debit": 129.27,
+     "temps": 13.98,
+     "clinker": 1358.7,
+     "gypse": 90.36,
+     "granite": 358.58
+    }
+   },
+   "quality": {
+    "Broyeur": {
+     "CPJ 42.5": {
+      "k_c": "57,0%"
+     },
+     "CPA 52.5": {
+      "refus_45u": 4.1,
+      "so3": 2.48,
+      "blaine": 4018.17,
+      "paf": 2.01,
+      "k_c": "80,0%"
+     }
+    }
+   },
+   "faits_marquants": [
+    "10h31-11h34 : Arrêt du broyeur pour intervention sur les cellules par les électriciens 2 13h36-14h18 : Arrêt du broyeur pour variation de tension CIE"
+   ],
+   "stocks": {
+    "SILO 1 (CPJ 42,5)": 2836.0,
+    "SILO 2 (CPA 52,5)": 3164.0,
+    "total_disponible": 6008.0,
+    "TOTAL DISPONIBLE": 6008.0
+   },
+   "receptions_mp": {},
+   "computed": {
+    "CES_Site": 33.06,
+    "Debit_Site": 129.27
+   }
+  }
+ },
+ "2026-12-05": {
+  "DEX 1": {
+   "date": "2026-12-05",
+   "site": "DEX 1",
+   "source_pdf": "SCCI1_RPJ_051226.pdf",
+   "expedition": {
+    "total_sacs": 590.0,
+    "total_vracs": 0.0,
+    "total_big_bag": 0.0,
+    "total_jour": 590.0,
+    "MC 12.5": {
+     "sacs": 0.0,
+     "vracs": 0.0,
+     "big_bag": 0.0
+    },
+    "CPJ 32.5": {
+     "sacs": 375.0,
+     "vracs": 0.0,
+     "big_bag": 0.0
+    },
+    "CPJ 42.5": {
+     "sacs": 215.0,
+     "vracs": 0.0,
+     "big_bag": 0.0
+    },
+    "CPA 42.5": {
+     "sacs": 0.0,
+     "vracs": 0.0,
+     "big_bag": 0.0
+    },
+    "CPA 52.5": {
+     "sacs": 0.0,
+     "vracs": 0.0,
+     "big_bag": 0.0
+    },
+    "CHF": {
+     "sacs": 0.0,
+     "vracs": 0.0,
+     "big_bag": 0.0
+    },
+    "whatsapp_total": 590.0,
+    "whatsapp_mtd": 4486.16
+   },
+   "production": {
+    "matieres_premieres": {
+     "clinker": {
+      "CPJ 32.5": 92.41,
+      "CPJ 42.5": 459.41,
+      "Total": 551.82
+     },
+     "gypse": {
+      "CPJ 32.5": 9.0,
+      "CPJ 42.5": 40.67,
+      "Total": 49.67
+     },
+     "granite": {
+      "CPJ 32.5": 70.84,
+      "CPJ 42.5": 308.56,
+      "Total": 379.4
+     },
+     "laitier": {
+      "CPJ 32.5": 5.48,
+      "Total": 5.48
+     }
+    },
+    "total_production": {
+     "CPJ 32.5": {
+      "Mills": 177.73
+     },
+     "CPJ 42.5": {
+      "Mills": 808.64
+     },
+     "Total": {
+      "Mills": 986.37
+     }
+    },
+    "ces_mills": {
+     "CPJ 32.5": {
+      "A": 36.57,
+      "B": null,
+      "Mills": 36.57
+     },
+     "CPJ 42.5": {
+      "A": 37.9,
+      "B": null,
+      "Mills": 37.9
+     },
+     "CPA 42.5": {
+      "A": null,
+      "B": null,
+      "Mills": null
+     },
+     "CPA 52.5": {
+      "A": null,
+      "B": null,
+      "Mills": null
+     },
+     "CHF": {
+      "A": null,
+      "B": null,
+      "Mills": null
+     },
+     "Total": {
+      "Mills": 37.66
+     }
+    },
+    "fuel_mills": {
+     "CPJ 32.5": {
+      "A": 2.01,
+      "B": null,
+      "Mills": 2.01
+     },
+     "CPJ 42.5": {
+      "A": 1.44,
+      "B": null,
+      "Mills": 1.44
+     },
+     "CPA 42.5": {
+      "A": null,
+      "B": null,
+      "Mills": null
+     },
+     "CPA 52.5": {
+      "A": null,
+      "B": null,
+      "Mills": null
+     },
+     "CHF": {
+      "A": null,
+      "B": null,
+      "Mills": null
+     },
+     "Total": {
+      "Mills": 1.54
+     }
+    },
+    "debit_broyeur": {
+     "CPJ 32.5": {
+      "A": 77.84,
+      "B": null,
+      "Mills": 77.84
+     },
+     "CPJ 42.5": {
+      "A": 79.93,
+      "B": null,
+      "Mills": 79.93
+     },
+     "CPA 42.5": {
+      "A": null,
+      "B": null,
+      "Mills": null
+     },
+     "CPA 52.5": {
+      "A": null,
+      "B": null,
+      "Mills": null
+     },
+     "CHF": {
+      "A": null,
+      "B": null,
+      "Mills": null
+     },
+     "Total": {
+      "Mills": 79.55
+     }
+    },
+    "temps_broyage": {
+     "CPJ 32.5": {
+      "A": 2.28,
+      "B": 0.0,
+      "Mills": 2.28
+     },
+     "CPJ 42.5": {
+      "A": 10.12,
+      "B": 0.0,
+      "Mills": 10.12
+     },
+     "CPA 42.5": {
+      "A": 0.0,
+      "B": 0.0,
+      "Mills": 0.0
+     },
+     "CPA 52.5": {
+      "A": 0.0,
+      "B": 0.0,
+      "Mills": 0.0
+     },
+     "CHF": {
+      "A": 0.0,
+      "B": 0.0,
+      "Mills": 0.0
+     },
+     "Total": {
+      "Mills": 12.4
+     }
+    },
+    "total_matieres": {
+     "production": 986.37,
+     "total": 986.37,
+     "ces": 37.66,
+     "fuel": 1.54,
+     "debit": 79.55,
+     "temps": 12.4,
+     "clinker": 551.82,
+     "gypse": 49.67,
+     "granite": 379.4,
+     "laitier": 5.48
+    }
+   },
+   "quality": {},
+   "faits_marquants": [
+    "1 • Réceptions matières : Clinker : 0,0 t ; Gypse : 0,0 t ; Pz : 0,0 t ; Granite : 0,0 t ; Laitier :0,0 t ;Calcaire : 0,0 t",
+    "2 • 06h00-10h50 : Broyeur A à l’arrêt pour optimisation",
+    "• 06h00-06h00 : Broyeur B à l’arrêt pour utilisation de l’interconnexion avec le site 2"
+   ],
+   "stocks": {
+    "total_disponible": 8853.0,
+    "TOTAL DISPONIBLE": 8853.0
+   },
+   "receptions_mp": {
+    "clinker": 0.0,
+    "gypse": 0.0,
+    "pouzzolane": 0.0,
+    "granite": 0.0,
+    "laitier": 0.0,
+    "calcaire": 0.0
+   },
+   "computed": {
+    "CES_Site": 37.66,
+    "Debit_Site": 79.55
+   }
+  },
+  "DEX 2": {
+   "date": "2026-12-05",
+   "site": "DEX 2",
+   "source_pdf": "SCCI 2_RPJ_05122026.pdf",
+   "expedition": {
+    "total_sacs": 1640.0,
+    "total_vracs": 106.16,
+    "total_big_bag": 0.0,
+    "total_jour": 1746.16,
+    "MC 12.5": {
+     "sacs": 0.0,
+     "vracs": 0.0,
+     "big_bag": 0.0
+    },
+    "CPJ 32.5": {
+     "sacs": 0.0,
+     "vracs": 0.0,
+     "big_bag": 0.0
+    },
+    "CPJ 42.5": {
+     "sacs": 760.0,
+     "vracs": 0.0,
+     "big_bag": 0.0
+    },
+    "CPA 42.5": {
+     "sacs": 0.0,
+     "vracs": 106.16,
+     "big_bag": 0.0
+    },
+    "CPA 52.5": {
+     "sacs": 880.0,
+     "vracs": 0.0,
+     "big_bag": 0.0
+    },
+    "CHF": {
+     "sacs": 0.0,
+     "vracs": 0.0,
+     "big_bag": 0.0
+    },
+    "whatsapp_total": 1746.16,
+    "whatsapp_mtd": 10355.16
+   },
+   "production": {
+    "matieres_premieres": {
+     "clinker": {
+      "CPJ 42.5": 677.8,
+      "CPA 52.5": 742.0,
+      "Total": 1419.8
+     },
+     "gypse": {
+      "CPJ 42.5": 58.11,
+      "CPA 52.5": 46.35,
+      "Total": 104.46
+     },
+     "granite": {
+      "CPJ 42.5": 426.6,
+      "CPA 52.5": 139.06,
+      "Total": 565.66
+     }
+    },
+    "total_production": {
+     "CPJ 42.5": {
+      "Mills": 1162.51
+     },
+     "CPA 52.5": {
+      "Mills": 927.41
+     },
+     "Total": {
+      "Mills": 2089.92
+     }
+    },
+    "ces_mills": {
+     "CPJ 42.5": {
+      "Mills": 36.31
+     },
+     "CPA 52.5": {
+      "Mills": 33.18
+     },
+     "Total": {
+      "Mills": 34.92
+     }
+    },
+    "fuel_mills": {
+     "CPJ 42.5": {
+      "Mills": 0.0
+     },
+     "CPA 52.5": {
+      "Mills": 0.0
+     },
+     "Total": {
+      "Mills": 0.0
+     }
+    },
+    "debit_broyeur": {
+     "CPJ 42.5": {
+      "Mills": 132.35
+     },
+     "CPA 52.5": {
+      "Mills": 132.49
+     },
+     "Total": {
+      "Mills": 132.41
+     }
+    },
+    "temps_broyage": {
+     "CPJ 42.5": {
+      "Mills": 8.78
+     },
+     "CPA 52.5": {
+      "Mills": 7.0
+     },
+     "Total": {
+      "Mills": 15.78
+     }
+    },
+    "total_matieres": {
+     "production": 2089.92,
+     "total": 2089.92,
+     "ces": 34.92,
+     "fuel": 0.0,
+     "debit": 132.41,
+     "temps": 15.78,
+     "clinker": 1419.8,
+     "gypse": 104.46,
+     "granite": 565.66
+    }
+   },
+   "quality": {
+    "Broyeur": {
+     "CPJ 42.5": {
+      "refus_45u": 6.0,
+      "so3": 2.6,
+      "blaine": 3821.25,
+      "paf": 2.49,
+      "k_c": "57,0%"
+     },
+     "CPA 52.5": {
+      "refus_45u": 3.63,
+      "so3": 2.57,
+      "blaine": 4079.67,
+      "paf": 2.0,
+      "k_c": "80,0%"
+     }
+    }
+   },
+   "faits_marquants": [
+    "06h36-09h02 ; 11h38-14h02 : Arrêt du broyeur pour variation de tension CIE 15h30-17h32 ; 18h27-19h25 : Plusieurs arrêts successifs de broyeur dû à des défauts au démarrage du moteur"
+   ],
+   "stocks": {
+    "SILO 1 (CPJ 42,5)": 3264.0,
+    "SILO 2 (CPA 52,5)": 2996.0,
+    "total_disponible": 6260.0,
+    "TOTAL DISPONIBLE": 6260.0
+   },
+   "receptions_mp": {},
+   "computed": {
+    "CES_Site": 34.92,
+    "Debit_Site": 132.41
+   }
+  }
+ },
+ "2026-12-06": {
+  "DEX 1": {
+   "date": "2026-12-06",
+   "site": "DEX 1",
+   "source_pdf": "SCCI1_RPJ_061226.pdf",
    "expedition": {
     "total_sacs": 0.0,
     "total_vracs": 0.0,
     "total_big_bag": 0.0,
-    "total_jour": 1509.1,
+    "total_jour": 0.0,
     "MC 12.5": {
      "sacs": 0.0,
      "vracs": 0.0,
@@ -262755,68 +265179,539 @@
      "sacs": 0.0,
      "vracs": 0.0,
      "big_bag": 0.0
-    },
-    "whatsapp_total": 1508.1,
-    "whatsapp_mtd": 51524.8
+    }
    },
    "production": {
-    "arrets_broyeur": {
-     "non_planifie": null,
-     "causes_externes": 2.0,
-     "total": 18.0,
-     "planifie": 16.0
+    "matieres_premieres": {},
+    "total_production": {},
+    "ces_mills": {
+     "CPJ 32.5": {
+      "A": null,
+      "B": null,
+      "Mills": null
+     },
+     "CPJ 42.5": {
+      "A": null,
+      "B": null,
+      "Mills": null
+     },
+     "CPA 42.5": {
+      "A": null,
+      "B": null,
+      "Mills": null
+     },
+     "CPA 52.5": {
+      "A": null,
+      "B": null,
+      "Mills": null
+     },
+     "CHF": {
+      "A": null,
+      "B": null,
+      "Mills": null
+     }
     },
-    "performance": {
-     "trg_pct": 0.0,
-     "cu_pct": 0.0,
-     "dispo_nette_pct": 1.0
-    }
+    "fuel_mills": {
+     "CPJ 32.5": {
+      "A": null,
+      "B": null,
+      "Mills": null
+     },
+     "CPJ 42.5": {
+      "A": null,
+      "B": null,
+      "Mills": null
+     },
+     "CPA 42.5": {
+      "A": null,
+      "B": null,
+      "Mills": null
+     },
+     "CPA 52.5": {
+      "A": null,
+      "B": null,
+      "Mills": null
+     },
+     "CHF": {
+      "A": null,
+      "B": null,
+      "Mills": null
+     }
+    },
+    "debit_broyeur": {
+     "CPJ 32.5": {
+      "A": null,
+      "B": null,
+      "Mills": null
+     },
+     "CPJ 42.5": {
+      "A": null,
+      "B": null,
+      "Mills": null
+     },
+     "CPA 42.5": {
+      "A": null,
+      "B": null,
+      "Mills": null
+     },
+     "CPA 52.5": {
+      "A": null,
+      "B": null,
+      "Mills": null
+     },
+     "CHF": {
+      "A": null,
+      "B": null,
+      "Mills": null
+     }
+    },
+    "temps_broyage": {
+     "CPJ 32.5": {
+      "A": 0.0,
+      "B": 0.0,
+      "Mills": 0.0
+     },
+     "CPJ 42.5": {
+      "A": 0.0,
+      "B": 0.0,
+      "Mills": 0.0
+     },
+     "CPA 42.5": {
+      "A": 0.0,
+      "B": 0.0,
+      "Mills": 0.0
+     },
+     "CPA 52.5": {
+      "A": 0.0,
+      "B": 0.0,
+      "Mills": 0.0
+     },
+     "CHF": {
+      "A": 0.0,
+      "B": 0.0,
+      "Mills": 0.0
+     }
+    },
+    "total_matieres": {}
    },
    "quality": {},
-   "faits_marquants": [],
-   "stocks": {},
+   "faits_marquants": [
+    "1 • Réceptions matières : Clinker : 0,0 t ; Gypse : 0,0 t ; Pz : 0,0 t ; Granite : 0,0 t ; Laitier :0,0 t ;Calcaire : 0,0 t",
+    "2 • 06h00-06h00 : Broyeur A à l’arrêt pour niveaux suffisant des silos",
+    "• 06h00-06h00 : Broyeur B à l’arrêt pour utilisation de l’interconnexion avec le site 2"
+   ],
+   "stocks": {
+    "total_disponible": 8853.0,
+    "TOTAL DISPONIBLE": 8853.0
+   },
+   "receptions_mp": {
+    "clinker": 0.0,
+    "gypse": 0.0,
+    "pouzzolane": 0.0,
+    "granite": 0.0,
+    "laitier": 0.0,
+    "calcaire": 0.0
+   },
+   "computed": {}
+  },
+  "DEX 2": {
+   "date": "2026-12-06",
+   "site": "DEX 2",
+   "source_pdf": "SCCI 2_RPJ_06122026.pdf",
+   "expedition": {
+    "total_sacs": 0.0,
+    "total_vracs": 0.0,
+    "total_big_bag": 0.0,
+    "total_jour": 0.0,
+    "MC 12.5": {
+     "sacs": 0.0,
+     "vracs": 0.0,
+     "big_bag": 0.0
+    },
+    "CPJ 32.5": {
+     "sacs": 0.0,
+     "vracs": 0.0,
+     "big_bag": 0.0
+    },
+    "CPJ 42.5": {
+     "sacs": 0.0,
+     "vracs": 0.0,
+     "big_bag": 0.0
+    },
+    "CPA 42.5": {
+     "sacs": 0.0,
+     "vracs": 0.0,
+     "big_bag": 0.0
+    },
+    "CPA 52.5": {
+     "sacs": 0.0,
+     "vracs": 0.0,
+     "big_bag": 0.0
+    },
+    "CHF": {
+     "sacs": 0.0,
+     "vracs": 0.0,
+     "big_bag": 0.0
+    }
+   },
+   "production": {
+    "matieres_premieres": {
+     "clinker": {
+      "CPJ 42.5": 259.0,
+      "CPA 52.5": 650.5,
+      "Total": 909.5
+     },
+     "gypse": {
+      "CPJ 42.5": 22.68,
+      "CPA 52.5": 40.67,
+      "Total": 63.35
+     },
+     "granite": {
+      "CPJ 42.5": 171.97,
+      "CPA 52.5": 122.0,
+      "Total": 293.97
+     }
+    },
+    "total_production": {
+     "CPJ 42.5": {
+      "Mills": 453.65
+     },
+     "CPA 52.5": {
+      "Mills": 813.17
+     },
+     "Total": {
+      "Mills": 1266.82
+     }
+    },
+    "ces_mills": {
+     "CPJ 42.5": {
+      "Mills": 31.95
+     },
+     "CPA 52.5": {
+      "Mills": 32.76
+     },
+     "Total": {
+      "Mills": 32.47
+     }
+    },
+    "fuel_mills": {
+     "CPJ 42.5": {
+      "Mills": 0.0
+     },
+     "CPA 52.5": {
+      "Mills": 0.0
+     },
+     "Total": {
+      "Mills": 0.0
+     }
+    },
+    "debit_broyeur": {
+     "CPJ 42.5": {
+      "Mills": 138.17
+     },
+     "CPA 52.5": {
+      "Mills": 131.51
+     },
+     "Total": {
+      "Mills": 133.82
+     }
+    },
+    "temps_broyage": {
+     "CPJ 42.5": {
+      "Mills": 3.28
+     },
+     "CPA 52.5": {
+      "Mills": 6.18
+     },
+     "Total": {
+      "Mills": 9.47
+     }
+    },
+    "total_matieres": {
+     "production": 1266.82,
+     "total": 1266.82,
+     "ces": 32.47,
+     "fuel": 0.0,
+     "debit": 133.82,
+     "temps": 9.47,
+     "clinker": 909.5,
+     "gypse": 63.35,
+     "granite": 293.97
+    }
+   },
+   "quality": {
+    "Broyeur": {
+     "CPJ 42.5": {
+      "refus_45u": 6.0,
+      "so3": 2.6,
+      "blaine": 3821.25,
+      "paf": 2.49,
+      "k_c": "57,0%"
+     },
+     "CPA 52.5": {
+      "refus_45u": 3.63,
+      "so3": 2.57,
+      "blaine": 4079.67,
+      "paf": 2.0,
+      "k_c": "80,0%"
+     }
+    }
+   },
+   "faits_marquants": [
+    "1 15h28-06h00 : Arrêt du broyeur pour silos pleins"
+   ],
+   "stocks": {
+    "SILO 1 (CPJ 42,5)": 3700.0,
+    "SILO 2 (CPA 52,5)": 3848.0,
+    "total_disponible": 7548.0,
+    "TOTAL DISPONIBLE": 7548.0
+   },
    "receptions_mp": {},
    "computed": {
-    "CES_Site": null,
-    "Debit_Site": null
-   },
-   "stock_mp": {
-    "clinker": {
-     "recu": 0.0,
-     "stock": 92739.4750000012,
-     "autonomie": 42.15430681818236
-    },
-    "gypse": {
-     "recu": 0.0,
-     "stock": 17238.24130000009,
-     "autonomie": 34.476482600000175
-    },
-    "argile_calcinee": {
-     "recu": 0.0,
-     "stock": 0.0,
-     "autonomie": 0.0
-    },
-    "pouzzolane": {
-     "recu": 0.0,
-     "stock": 10.0,
-     "autonomie": 0.0
-    },
-    "granite": {
-     "recu": 0.0,
-     "stock": 6358.075000000081,
-     "autonomie": 7.064527777777868
-    },
-    "calcaire": {
-     "recu": 0.0,
-     "stock": 0.0,
-     "autonomie": 0.0
-    },
-    "laitier": {
-     "recu": 0.0,
-     "stock": 0.0,
-     "autonomie": 0.0
-    }
+    "CES_Site": 32.47,
+    "Debit_Site": 133.82
    }
+  }
+ },
+ "2026-12-07": {
+  "DEX 1": {
+   "date": "2026-12-07",
+   "site": "DEX 1",
+   "source_pdf": "SCCI1_RPJ_071226.pdf",
+   "expedition": {
+    "total_sacs": 990.0,
+    "total_vracs": 0.0,
+    "total_big_bag": 0.0,
+    "total_jour": 990.0,
+    "MC 12.5": {
+     "sacs": 0.0,
+     "vracs": 0.0,
+     "big_bag": 0.0
+    },
+    "CPJ 32.5": {
+     "sacs": 475.0,
+     "vracs": 0.0,
+     "big_bag": 0.0
+    },
+    "CPJ 42.5": {
+     "sacs": 515.0,
+     "vracs": 0.0,
+     "big_bag": 0.0
+    },
+    "CPA 42.5": {
+     "sacs": 0.0,
+     "vracs": 0.0,
+     "big_bag": 0.0
+    },
+    "CPA 52.5": {
+     "sacs": 0.0,
+     "vracs": 0.0,
+     "big_bag": 0.0
+    },
+    "CHF": {
+     "sacs": 0.0,
+     "vracs": 0.0,
+     "big_bag": 0.0
+    },
+    "whatsapp_total": 990.0,
+    "whatsapp_mtd": 5476.16
+   },
+   "production": {
+    "matieres_premieres": {},
+    "total_production": {},
+    "ces_mills": {
+     "CPJ 32.5": {
+      "A": null,
+      "B": null,
+      "Mills": null
+     },
+     "CPJ 42.5": {
+      "A": null,
+      "B": null,
+      "Mills": null
+     },
+     "CPA 42.5": {
+      "A": null,
+      "B": null,
+      "Mills": null
+     },
+     "CPA 52.5": {
+      "A": null,
+      "B": null,
+      "Mills": null
+     },
+     "CHF": {
+      "A": null,
+      "B": null,
+      "Mills": null
+     }
+    },
+    "fuel_mills": {
+     "CPJ 32.5": {
+      "A": null,
+      "B": null,
+      "Mills": null
+     },
+     "CPJ 42.5": {
+      "A": null,
+      "B": null,
+      "Mills": null
+     },
+     "CPA 42.5": {
+      "A": null,
+      "B": null,
+      "Mills": null
+     },
+     "CPA 52.5": {
+      "A": null,
+      "B": null,
+      "Mills": null
+     },
+     "CHF": {
+      "A": null,
+      "B": null,
+      "Mills": null
+     }
+    },
+    "debit_broyeur": {
+     "CPJ 32.5": {
+      "A": null,
+      "B": null,
+      "Mills": null
+     },
+     "CPJ 42.5": {
+      "A": null,
+      "B": null,
+      "Mills": null
+     },
+     "CPA 42.5": {
+      "A": null,
+      "B": null,
+      "Mills": null
+     },
+     "CPA 52.5": {
+      "A": null,
+      "B": null,
+      "Mills": null
+     },
+     "CHF": {
+      "A": null,
+      "B": null,
+      "Mills": null
+     }
+    },
+    "temps_broyage": {
+     "CPJ 32.5": {
+      "A": 0.0,
+      "B": 0.0,
+      "Mills": 0.0
+     },
+     "CPJ 42.5": {
+      "A": 0.0,
+      "B": 0.0,
+      "Mills": 0.0
+     },
+     "CPA 42.5": {
+      "A": 0.0,
+      "B": 0.0,
+      "Mills": 0.0
+     },
+     "CPA 52.5": {
+      "A": 0.0,
+      "B": 0.0,
+      "Mills": 0.0
+     },
+     "CHF": {
+      "A": 0.0,
+      "B": 0.0,
+      "Mills": 0.0
+     }
+    },
+    "total_matieres": {}
+   },
+   "quality": {},
+   "faits_marquants": [
+    "1 • Réceptions matières : Clinker : 0,0 t ; Gypse : 0,0 t ; Pz : 0,0 t ; Granite : 0,0 t ; Laitier :0,0 t ;Calcaire : 0,0 t",
+    "2 • 06h00-06h00 : Broyeur A à l’arrêt pour niveaux suffisant des silos",
+    "• 06h00-06h00 : Broyeur B à l’arrêt pour utilisation de l’interconnexion avec le site 2"
+   ],
+   "stocks": {
+    "total_disponible": 7586.0,
+    "TOTAL DISPONIBLE": 7586.0
+   },
+   "receptions_mp": {
+    "clinker": 0.0,
+    "gypse": 0.0,
+    "pouzzolane": 0.0,
+    "granite": 0.0,
+    "laitier": 0.0,
+    "calcaire": 0.0
+   },
+   "computed": {}
+  },
+  "DEX 2": {
+   "date": "2026-12-07",
+   "site": "DEX 2",
+   "source_pdf": "SCCI 2_RPJ_07122026.pdf",
+   "expedition": {
+    "total_sacs": 2262.0,
+    "total_vracs": 86.32,
+    "total_big_bag": 0.0,
+    "total_jour": 2348.32,
+    "MC 12.5": {
+     "sacs": 0.0,
+     "vracs": 0.0,
+     "big_bag": 0.0
+    },
+    "CPJ 32.5": {
+     "sacs": 0.0,
+     "vracs": 0.0,
+     "big_bag": 0.0
+    },
+    "CPJ 42.5": {
+     "sacs": 680.0,
+     "vracs": 0.0,
+     "big_bag": 0.0
+    },
+    "CPA 42.5": {
+     "sacs": 145.0,
+     "vracs": 86.32,
+     "big_bag": 0.0
+    },
+    "CPA 52.5": {
+     "sacs": 1437.0,
+     "vracs": 0.0,
+     "big_bag": 0.0
+    },
+    "CHF": {
+     "sacs": 0.0,
+     "vracs": 0.0,
+     "big_bag": 0.0
+    },
+    "whatsapp_total": 2348.32,
+    "whatsapp_mtd": 12703.48
+   },
+   "production": {
+    "matieres_premieres": {},
+    "total_production": {},
+    "ces_mills": {},
+    "fuel_mills": {},
+    "debit_broyeur": {},
+    "temps_broyage": {},
+    "total_matieres": {}
+   },
+   "quality": {},
+   "faits_marquants": [
+    "06h00-06h00 : Arrêt du broyeur pour entretien hebdomadaire – travaux de remplacement de la bande 1621BC01 en cours"
+   ],
+   "stocks": {
+    "SILO 1 (CPJ 42,5)": 3100.0,
+    "SILO 2 (CPA 52,5)": 2548.0,
+    "total_disponible": 5648.0,
+    "TOTAL DISPONIBLE": 5648.0
+   },
+   "receptions_mp": {},
+   "computed": {}
   }
  }
 }
