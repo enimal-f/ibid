@@ -2682,9 +2682,9 @@ ROLE_TAB_ACCESS = {
     "ag_dg":        {0, 1, 4, 5, 7},
     "scci_dg":      {0, 1, 2, 3, 4, 5, 6, 7, 8},
     "scci_dfc":     {3, 4, 7},
-    "scci_dex":     {2, 3, 6, 8},
-    "scci_dcm":     {1, 6},
-    "scci_dal":     {2, 3, 6},
+    "scci_dex":     {2, 3, 6, 7, 8},
+    "scci_dcm":     {1, 6, 7},
+    "scci_dal":     {2, 3, 6, 7},
 }
 
 
@@ -6018,6 +6018,260 @@ elif st.session_state[_cached_mtime_key] != _current_mtime:
     st.session_state[_cached_mtime_key] = _current_mtime
     DAILY_DATA = _load_daily_data()
 
+
+
+def _load_whatsapp_latest():
+    """Charge whatsapp_data_latest.json (suivi production + commercial structuré)."""
+    _wp = _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "whatsapp_data_latest.json")
+    try:
+        with open(_wp, "r", encoding="utf-8") as f:
+            return _json.load(f)
+    except Exception:
+        return {"production": [], "commercial": [], "meta": {}}
+
+WHATSAPP_LATEST = _load_whatsapp_latest()
+
+def _daily_month_agg(year, month):
+    """Agrège DAILY_DATA (RPJ journaliers + KPI Groupe) pour un mois donné.
+
+    Retourne {prod, exp, kwh, clinker, mat, temps, debit_wsum, debit_tps, days}
+    servant de repli quand les bases mensuelles (BD_*_MONTHLY) ne couvrent pas
+    la période (ex. à partir d'octobre 2026)."""
+    prefix = f"{year}-{month:02d}-"
+    prod = exp = kwh = clinker = mat = tps = dws = 0.0
+    days = 0
+    for dk, sites in DAILY_DATA.items():
+        if not dk.startswith(prefix) or not isinstance(sites, dict):
+            continue
+        day_prod = 0.0
+        for sd in sites.values():
+            if not isinstance(sd, dict):
+                continue
+            tp = (sd.get("production", {}) or {}).get("total_production", {}) or {}
+            _tot = tp.get("Total")
+            if isinstance(_tot, dict):
+                pj = _tot.get("Mills")
+            elif isinstance(_tot, (int, float)):
+                pj = _tot
+            else:
+                pj = None
+            if pj is None:
+                pj = sum((v or {}).get("Mills", 0) or 0 for k, v in tp.items() if k != "Total" and isinstance(v, dict))
+            if not pj:
+                pj = sum(v for k, v in tp.items() if k != "Total" and isinstance(v, (int, float)))
+            prod += pj or 0
+            day_prod += pj or 0
+            ex = sd.get("expedition") or {}
+            exp += ex.get("total_jour") or 0
+            tm = sd.get("total_matieres") or {}
+            if tm.get("ces") and (pj or 0) > 0:
+                kwh += tm["ces"] * pj
+            if tm.get("temps"):
+                tps += tm["temps"]
+            if tm.get("debit") and tm.get("temps"):
+                dws += tm["debit"] * tm["temps"]
+            for nm, vals in (sd.get("matieres_premieres") or {}).items():
+                if isinstance(vals, dict):
+                    tv = vals.get("Total") or 0
+                elif isinstance(vals, (int, float)):
+                    tv = vals
+                else:
+                    tv = 0
+                mat += tv
+                if nm == "clinker":
+                    clinker += tv
+        if day_prod > 0 or any(isinstance(sd, dict) for sd in sites.values()):
+            days += 1
+    return {"prod": prod, "exp": exp, "kwh": kwh, "clinker": clinker, "mat": mat,
+            "temps": tps, "debit_wsum": dws, "days": days}
+
+
+def _whatsapp_synthesis_html(year, month):
+    """Synthèse 'dernier jour / dernière semaine / MTD' des flux WhatsApp
+    (Suivi production & maintenance + Suivi commercial SC-CI) pour un mois donné.
+    Insérée dans les rapports mensuels après la section 2.b."""
+    import html as _html
+    esc = lambda s: _html.escape(str(s or "")).replace("\n", " ")
+    prefix = f"{year}-{month:02d}-"
+    prod = [e for e in WHATSAPP_LATEST.get("production", []) if str(e.get("date", "")).startswith(prefix)]
+    com = [e for e in WHATSAPP_LATEST.get("commercial", []) if str(e.get("date", "")).startswith(prefix)]
+    if not prod and not com:
+        return ""
+    com_note = ""
+    if not com:
+        _meta = WHATSAPP_LATEST.get("meta", {})
+        com_note = ("<div style='color:#F58220;font-size:0.8rem;'>⚠️ Flux « Suivi commercial » non mis à jour "
+                    "pour ce mois (dernières données : 31/10/2026).</div>")
+
+    def _fmt(v, dec=0):
+        if v is None: return "—"
+        return f"{v:,.{dec}f}".replace(",", " ")
+
+    _bl = "<div style='margin-bottom:7px;'>"
+
+    def _short(txt, cap=170):
+        """Condense un texte terrain : préfixe retiré, espaces normalisés, troncature propre."""
+        t = " ".join(str(txt or "").split())
+        for _pre in ("Incident :", "Incident:", "Événement :", "Evénement :"):
+            if t.startswith(_pre):
+                t = t[len(_pre):].strip()
+        if len(t) > cap:
+            t = t[:cap].rsplit(" ", 1)[0].rstrip(" ;,.-") + "…"
+        return esc(t)
+
+    def _grp_days(entries, field, keep, cap):
+        """Regroupe les jours consécutifs partageant le même texte (ex. incident HT-CIE 14–17/12)."""
+        pairs = [(e["date"], " ".join(str(e.get(field)).split())) for e in entries if keep(e)]
+        grp, cur = [], None
+        for _dte, _txt in pairs:
+            if cur and cur[1] == _txt:
+                cur[2].append(_dte)
+            else:
+                if cur:
+                    grp.append(cur)
+                cur = [_dte, _txt, [_dte]]
+        if cur:
+            grp.append(cur)
+        out = []
+        for _d0, _txt, _days in grp:
+            _lbl = (f"{_days[0][8:10]}/{_days[0][5:7]}" if len(_days) == 1
+                    else f"{_days[0][8:10]}–{_days[-1][8:10]}/{_days[0][5:7]}")
+            out.append(f"{_lbl} : {_short(_txt, cap)}")
+        return out
+
+    # ── Production par usine (RPJ / DAILY_DATA) ──
+    def _prod_site(dates):
+        """Production (t) Usine 1 / Usine 2 sur un ensemble de dates ISO."""
+        u1 = u2 = 0.0
+        for _dk in dates:
+            for _sn, _sd in (DAILY_DATA.get(_dk) or {}).items():
+                if not isinstance(_sd, dict):
+                    continue
+                _tp = (_sd.get("production") or {}).get("total_production") or {}
+                _tot = _tp.get("Total")
+                if isinstance(_tot, dict):
+                    _pj = _tot.get("Mills")
+                elif isinstance(_tot, (int, float)):
+                    _pj = _tot
+                else:
+                    _pj = None
+                if _pj is None:
+                    _pj = sum(v for k, v in _tp.items() if k != "Total" and isinstance(v, (int, float)))
+                if "1" in str(_sn):
+                    u1 += _pj or 0
+                else:
+                    u2 += _pj or 0
+        return u1, u2
+
+    _month_dates = sorted(d for d in DAILY_DATA if str(d).startswith(prefix))
+
+    # ── Production / Expédition ──
+    pj = pw = pm = ""
+    _tj = _tw = _tm_lbl = ""
+    if prod:
+        prod.sort(key=lambda e: e["date"])
+        last = prod[-1]
+        try:
+            _ld = datetime.strptime(last["date"], "%Y-%m-%d")
+            _iy, _iw, _ = _ld.isocalendar()
+        except Exception:
+            _iy, _iw = None, None
+        wk = [e for e in prod if (lambda d: d.isocalendar()[:2] == (_iy, _iw))(datetime.strptime(e["date"], "%Y-%m-%d"))] if _iy else []
+        _dl = last["date"][8:10] + "/" + last["date"][5:7]
+        _tj = _dl
+        _p1j, _p2j = _prod_site([last["date"]])
+        pj = (_bl + f"<b>Production : {_fmt(_p1j + _p2j)} t</b> "
+              f"(U1 : {_fmt(_p1j)} t · U2 : {_fmt(_p2j)} t)</div>"
+              + _bl + f"<b>Expédition : {_fmt(last.get('expedie_t'))} t</b> "
+              f"(U1 : {_fmt(last.get('dex1_t'))} t · U2 : {_fmt(last.get('dex2_t'))} t)</div>"
+              + _bl + f"<b>Situation usines</b> — U1 : {_short(last.get('situation_usine1'), 110) or '—'} ; "
+              f"U2 : {_short(last.get('situation_usine2'), 110) or '—'}</div>"
+              + _bl + f"<b>Événements</b> : {_short(last.get('evenements'), 150) or 'RAS'}</div>"
+              + _bl + f"<b>Incident majeur</b> : {_short(last.get('incident_majeur'), 170) or 'RAS'}</div>")
+        if wk:
+            _se = sum(e.get("expedie_t") or 0 for e in wk)
+            _s1 = sum(e.get("dex1_t") or 0 for e in wk)
+            _s2 = sum(e.get("dex2_t") or 0 for e in wk)
+            _p1w, _p2w = _prod_site([e["date"] for e in wk])
+            _incs = _grp_days(wk, "incident_majeur",
+                              lambda e: e.get("incident_majeur") and "RAS" not in str(e.get("incident_majeur")).upper(), 170)
+            _evs = _grp_days(wk, "evenements",
+                             lambda e: e.get("evenements") and str(e.get("evenements")).strip().upper()
+                             not in ("RAS", "USINE 1: RAS USINE 2: RAS", "USINE 1 : RAS USINE 2 : RAS"), 130)
+            _w0, _w1 = wk[0]["date"][8:10] + "/" + wk[0]["date"][5:7], wk[-1]["date"][8:10] + "/" + wk[-1]["date"][5:7]
+            _tw = f"{_w0} → {_w1}"
+            pw = (_bl + f"<b>Production semaine : {_fmt(_p1w + _p2w)} t</b> "
+                  f"(U1 : {_fmt(_p1w)} t · U2 : {_fmt(_p2w)} t)</div>"
+                  + _bl + f"<b>Expéditions semaine : {_fmt(_se)} t</b> "
+                  f"(U1 : {_fmt(_s1)} t · U2 : {_fmt(_s2)} t)</div>"
+                  + (_bl + "<b>Événements</b> : " + " · ".join(_evs) + "</div>" if _evs else "")
+                  + (_bl + "<b>Incidents</b> : " + " · ".join(dict.fromkeys(_incs)) + "</div>" if _incs else ""))
+        else:
+            pw = "—"
+        _p1m, _p2m = _prod_site(_month_dates)
+        pm = (_bl + f"<b>Production MTD : {_fmt(_p1m + _p2m)} t</b> "
+              f"(U1 : {_fmt(_p1m)} t · U2 : {_fmt(_p2m)} t)</div>"
+              + _bl + f"<b>Expédition MTD : {_fmt(last.get('mtd_t'))} t</b> "
+              f"(U1 : {_fmt(last.get('dex1_mtd'))} t · U2 : {_fmt(last.get('dex2_mtd'))} t)</div>")
+    # ── Commercial ──
+    cj = cw = cm = ""
+    _tcj = ""
+    if com:
+        com.sort(key=lambda e: e["date"])
+        lastc = com[-1]
+        _tcj = lastc["date"][8:10] + "/" + lastc["date"][5:7]
+        try:
+            _ldc = datetime.strptime(lastc["date"], "%Y-%m-%d")
+            _iyc, _iwc, _ = _ldc.isocalendar()
+        except Exception:
+            _iyc, _iwc = None, None
+        wkc = [e for e in com if (lambda d: d.isocalendar()[:2] == (_iyc, _iwc))(datetime.strptime(e["date"], "%Y-%m-%d"))] if _iyc else []
+        cj = (_bl + f"<b>Commandes : {_fmt(lastc.get('orders_t'))} t</b> — cumul MTD {_fmt(lastc.get('mtd_t'))} t "
+              f"({_fmt(lastc.get('pct_budget'))} % du budget {_fmt(lastc.get('budget_t'))} t)</div>"
+              + _bl + f"Contribution ONEMART : {_fmt(lastc.get('onemart_pct'))} %</div>"
+              + _bl + f"RAF vs budget : {_fmt(lastc.get('raf_t'))} t"
+              + (f" (soit {_fmt(lastc.get('raf_jour_t'))} t/j)" if lastc.get("raf_jour_t") else "") + "</div>"
+              + (_bl + f"⚠️ Point d'attention : {_short(lastc.get('point_attention'), 160)}</div>" if lastc.get("point_attention") else "")
+              + (_bl + f"Backlog (j-1) : {_fmt(lastc.get('backlog_total_t'))} t"
+                 f" (DDP {_fmt(lastc.get('backlog_ddp_t'))} t · EXW {_fmt(lastc.get('backlog_exw_t'))} t)</div>"
+                 if lastc.get("backlog_total_t") is not None else ""))
+        if wkc:
+            _pas = dict.fromkeys(_short(e.get("point_attention"), 130) for e in wkc if e.get("point_attention"))
+            cw = (_bl + f"<b>Commandes semaine : {_fmt(sum(e.get('orders_t') or 0 for e in wkc))} t</b></div>"
+                  + (_bl + "⚠️ Points d'attention : " + " · ".join(_pas) + "</div>" if _pas else ""))
+        cm = (_bl + f"<b>Cumul MTD : {_fmt(lastc.get('mtd_t'))} t</b> "
+              f"({_fmt(lastc.get('pct_budget'))} % budget) — RAF {_fmt(lastc.get('raf_t'))} t</div>"
+              + (_bl + f"Backlog : {_fmt(lastc.get('backlog_total_t'))} t</div>"
+                 if lastc.get("backlog_total_t") is not None else ""))
+
+    def _col(titre, body_html):
+        return (f"<div style='flex:1;min-width:280px;background:rgba(30,77,143,0.15);border:1px solid #1E4D8F;"
+                f"border-radius:10px;padding:12px 14px;'>"
+                f"<div style='color:#F58220;font-weight:700;font-size:0.85rem;margin-bottom:6px;'>{titre}</div>"
+                f"<div style='font-size:0.82rem;line-height:1.5;color:#e2e8f0;'>{body_html or '—'}</div>"
+                + "</div>")
+
+    _sub = ("color:#F58220;font-weight:700;font-size:0.85rem;margin:10px 0 6px;"
+            "border-bottom:1px solid #1E4D8F;padding-bottom:3px;")
+    return ("<div class='chart-container' style='margin-top:10px;'>"
+            "<div style='font-weight:700;color:#fff;font-size:0.95rem;margin-bottom:8px;'>📡 Synthèse terrain — Suivi production &amp; commercial (WhatsApp)</div>"
+            + com_note
+            + f"<div style='{_sub}'>🏭 Synthèse Production</div>"
+            + "<div style='display:flex;gap:12px;flex-wrap:wrap;'>"
+            + _col(f"DERNIER JOUR ({_tj})" if _tj else "DERNIER JOUR", pj)
+            + _col(f"DERNIÈRE SEMAINE ({_tw})" if _tw else "DERNIÈRE SEMAINE", pw)
+            + _col("MTD", pm)
+            + "</div>"
+            + f"<div style='{_sub}'>💼 Synthèse Commercial</div>"
+            + "<div style='display:flex;gap:12px;flex-wrap:wrap;'>"
+            + _col(f"DERNIER JOUR ({_tcj})" if _tcj else "DERNIER JOUR", cj)
+            + _col("DERNIÈRE SEMAINE", cw)
+            + _col("MTD", cm)
+            + "</div>"
+            "<div style='font-size:0.72rem;color:#64748b;margin-top:6px;'>Source : exports WhatsApp "
+            "« Suivi production et maintenance » &amp; « Suivi commercial SC-CI » (whatsapp_data_latest.json) ; "
+            "production par usine : RPJ journaliers (daily_data.json).</div>"
+            "</div>")
 
 
 DAILY_PARAMETERS = {
@@ -12332,7 +12586,7 @@ def _render_single_qc_chart(df, metric_key, metric_label, unit, norm_min=None, n
 # ENHANCED RENDER FUNCTION FOR DONNÉES HISTORIQUES
 # ============================================================
 
-@st.dialog("📊 Rapport Comparatif — Génération automatique")
+@st.dialog("📊 Rapport Historique des Performance")
 def _login_report_dialog():
     """Prompt post-connexion : choix d'un rapport à générer automatiquement."""
     _today = datetime.now()
@@ -27628,9 +27882,28 @@ def prepare_historical_data(tf_type, year, month=None, sites=None, products=None
                 d = BD_CONSO_MATIERES_MONTHLY[bd_key]
                 total_clinker_bd += d.get("Clinker", 0) or 0
                 total_mat_bd += d.get("_total_t", 0) or 0
+        # ── REPLI RPJ/KPI : mois de l'année absents des bases mensuelles ──
+        _rpj_months = []
+        for m in range(1, 13):
+            bd_key = f"{year}-{m:02d}"
+            if bd_key not in BD_BROYEUR_MONTHLY and bd_key not in BD_EXPEDITION_MONTHLY:
+                _agg = _daily_month_agg(year, m)
+                if _agg["prod"] > 0 or _agg["exp"] > 0:
+                    total_prod_bd += _agg["prod"]
+                    total_exp_bd += _agg["exp"]
+                    total_kwh_bd += _agg["kwh"]
+                    total_clinker_bd += _agg["clinker"]
+                    total_mat_bd += _agg["mat"]
+                    bd_prod_monthly[MONTHS[m-1]] = {"realise": _agg["prod"], "budget": 0}
+                    bd_exp_monthly[MONTHS[m-1]] = {"realise": _agg["exp"], "budget": 0}
+                    _rpj_months.append(MONTHS[m-1])
+        if _rpj_months:
+            result["op_source_rpj_months"] = _rpj_months
         if total_prod_bd > 0 and result["production_t"] == 0:
             result["production_t"] = total_prod_bd
         if total_exp_bd > 0 and result["expedition_t"] == 0:
+            result["expedition_t"] = total_exp_bd
+        elif total_exp_bd > 0:
             result["expedition_t"] = total_exp_bd
         if bd_prod_monthly:
             result["production_monthly"] = bd_prod_monthly
@@ -27684,6 +27957,23 @@ def prepare_historical_data(tf_type, year, month=None, sites=None, products=None
                 d = BD_CONSO_MATIERES_MONTHLY[bd_key]
                 total_clinker_bd += d.get("Clinker", 0) or 0
                 total_mat_bd += d.get("_total_t", 0) or 0
+        # ── REPLI RPJ/KPI : mois de la période absents des bases mensuelles ──
+        _rpj_months = []
+        for m in period_months:
+            bd_key = f"{year}-{m:02d}"
+            if bd_key not in BD_BROYEUR_MONTHLY and bd_key not in BD_EXPEDITION_MONTHLY:
+                _agg = _daily_month_agg(year, m)
+                if _agg["prod"] > 0 or _agg["exp"] > 0:
+                    total_prod_bd += _agg["prod"]
+                    total_exp_bd += _agg["exp"]
+                    total_kwh_bd += _agg["kwh"]
+                    total_clinker_bd += _agg["clinker"]
+                    total_mat_bd += _agg["mat"]
+                    bd_prod_monthly[MONTHS[m-1]] = {"realise": _agg["prod"], "budget": 0}
+                    bd_exp_monthly[MONTHS[m-1]] = {"realise": _agg["exp"], "budget": 0}
+                    _rpj_months.append(MONTHS[m-1])
+        if _rpj_months:
+            result["op_source_rpj_months"] = _rpj_months
         if total_prod_bd > 0:
             result["production_t"] = total_prod_bd
             result["production_budget_t"] = sum(v.get("budget", 0) for v in bd_prod_monthly.values())
@@ -27733,6 +28023,20 @@ def prepare_historical_data(tf_type, year, month=None, sites=None, products=None
             d = BD_CONSO_MATIERES_MONTHLY[key]
             if d.get("_total_t", 0) > 0:
                 result["kc_ratio"] = d.get("Clinker", 0) / d["_total_t"] * 100
+        # ── REPLI RPJ/KPI : mois absent des bases mensuelles → agrégation des
+        # rapports journaliers (production, expédition, conso clinker, CES) ──
+        if key not in BD_BROYEUR_MONTHLY and key not in BD_EXPEDITION_MONTHLY:
+            _agg = _daily_month_agg(year, month)
+            if _agg["prod"] > 0 or _agg["exp"] > 0:
+                result["production_t"] = _agg["prod"]
+                result["expedition_t"] = _agg["exp"]
+                if _agg["kwh"] > 0 and _agg["prod"] > 0:
+                    result["ces_kwh"] = _agg["kwh"] / _agg["prod"]
+                if _agg["mat"] > 0:
+                    result["kc_ratio"] = _agg["clinker"] / _agg["mat"] * 100
+                result["production_monthly"] = {MONTHS[month-1]: {"realise": _agg["prod"], "budget": 0}}
+                result["expedition_monthly"] = {MONTHS[month-1]: {"realise": _agg["exp"], "budget": 0}}
+                result["op_source_rpj"] = True
 
     # Marges agrégées de la période (utilisées par le rapport comparatif)
     result["marge_reel"] = safe_div(result["ebitda_reel"], result["ca_reel"], 0)
@@ -29786,6 +30090,38 @@ def build_historical_report_html(tf_type, year, month, hist, model, comparison, 
 
         _trg_rd = sum(_days_of(k) for k in _op_keys if k in BD_BROYEUR_MONTHLY)
 
+        # ── REPLI RPJ/KPI : mois absents des bases mensuelles (BD_*_MONTHLY) ──
+        # Production, expédition, maintenance et process control sont alors agrégés
+        # depuis les RPJ journaliers + KPI Groupe (+ rapports hebdo via DAILY_DATA).
+        _rpj_fb_months = []
+        for _ok in _op_keys:
+            _mm = re.match(r"^(\d{4})-(\d{2})$", str(_ok))
+            if not _mm or _ok in BD_BROYEUR_MONTHLY:
+                continue
+            _agg = _daily_month_agg(int(_mm.group(1)), int(_mm.group(2)))
+            if _agg["prod"] <= 0 and _agg["exp"] <= 0:
+                continue
+            _pb += _agg["prod"]
+            _kb += _agg["kwh"]
+            _pe += _agg["exp"]
+            _exp_r += _agg["exp"]
+            _exp_rd += _agg["days"]
+            _clk_r += _agg["clinker"]
+            _prod_r += _agg["prod"]
+            _trg_rd += _agg["days"]
+            if _agg["debit_wsum"] > 0 and _agg["temps"] > 0:
+                _deb_n += _agg["debit_wsum"]
+                _deb_d += _agg["temps"]
+                _deb_r = _deb_n / _deb_d
+            _dexp_r = _exp_r / _exp_rd if _exp_rd else 0
+            _rpj_fb_months.append(MONTHS[int(_mm.group(2)) - 1])
+        _rpj_src_note = ""
+        if _rpj_fb_months:
+            _rpj_src_note = (
+                f"<div style='font-size:0.78rem;color:#F58220;margin:4px 0 8px 2px;'>"
+                f"⚠️ {', '.join(_rpj_fb_months)} : bases mensuelles indisponibles — données agrégées des "
+                f"RPJ journaliers, KPI Journaliers Groupe et rapports hebdomadaires (source : DAILY_DATA / rapports d'usine).</div>")
+
         _trg_r = _prod_r / (sum(SITE_CAPACITIES.values()) * _trg_rd / 365) * 100 if _trg_rd else 0
 
         _cards = []
@@ -29836,6 +30172,11 @@ def build_historical_report_html(tf_type, year, month, hist, model, comparison, 
                                 # 2. Fallback: ces_kwh_t
                                 if _val is None:
                                     _val = _prod_data.get("ces_kwh_t")
+                                # 2b. Fallback: total_matieres.ces_par_produit (blocs RPJ intégrés)
+                                if _val is None:
+                                    _tmv = ((site_data.get("total_matieres") or {}).get("ces_par_produit") or {}).get(_prod)
+                                    if isinstance(_tmv, (int, float)):
+                                        _val = _tmv
                                 # 3. Fallback: monthly reference
                                 if _val is None and _ref_month_key:
                                     _month_ind = BD_BROYEUR_INDICATORS_MONTHLY.get(_ref_month_key, {})
@@ -29856,6 +30197,11 @@ def build_historical_report_html(tf_type, year, month, hist, model, comparison, 
                                 # 2. Fallback: debit_t_h
                                 if _val is None:
                                     _val = _prod_data.get("debit_t_h")
+                                # 2b. Fallback: total_matieres.debit_par_produit (blocs RPJ intégrés)
+                                if _val is None:
+                                    _tmv = ((site_data.get("total_matieres") or {}).get("debit_par_produit") or {}).get(_prod)
+                                    if isinstance(_tmv, (int, float)):
+                                        _val = _tmv
                                 # 3. Fallback: monthly reference
                                 if _val is None and _ref_month_key:
                                     _month_ind = BD_BROYEUR_INDICATORS_MONTHLY.get(_ref_month_key, {})
@@ -30579,7 +30925,100 @@ def build_historical_report_html(tf_type, year, month, hist, model, comparison, 
 
     _dexp_by_site = {_s: (_v[0] / _v[1] if _v[1] else 0) for _s, _v in _dexp_acc.items()}
 
-    _days_broy = sum(_days_s(_k) for _k in _split_months if _k in BD_BROYEUR_MONTHLY)
+    # ── Fallback RPJ : stratifications site / produit / broyeur pour les mois
+    #    sans bases mensuelles (infobulles et lignes de ventilation des cartes) ──
+    _rpj_strat_ms = [_mk for _mk in _split_months
+                     if _mk not in BD_EXPEDITION_KWH_MONTHLY and _mk not in BD_BROYEUR_KWH_MONTHLY
+                     and any(str(_d).startswith(_mk) for _d in DAILY_DATA)]
+    for _mk in _rpj_strat_ms:
+        _exp_sites_m = set()
+        for _dk, _sites in DAILY_DATA.items():
+            if not str(_dk).startswith(_mk) or not isinstance(_sites, dict):
+                continue
+            for _sn, _sd in _sites.items():
+                if not isinstance(_sd, dict):
+                    continue
+                _slbl = "SITE 1" if "1" in str(_sn) else "SITE 2"
+                _prod = _sd.get("production") or {}
+                _tp = _prod.get("total_production") or {}
+                for _p, _v in _tp.items():
+                    if _p == "Total":
+                        continue
+                    _pv = (_v.get("Mills") if isinstance(_v, dict) else _v)
+                    if not isinstance(_pv, (int, float)) or not _pv:
+                        continue
+                    _prod_prod_t[_p] = _prod_prod_t.get(_p, 0.0) + _pv
+                    _prod_site_t[_slbl] = _prod_site_t.get(_slbl, 0.0) + _pv
+                _ex = _sd.get("expedition") or {}
+                _et = _ex.get("total_jour")
+                if _et is None:
+                    _et = sum(v.get("_total", 0) for v in _ex.values() if isinstance(v, dict))
+                if _et:
+                    _exp_site_t[_slbl] = _exp_site_t.get(_slbl, 0.0) + _et
+                    _dexp_acc.setdefault(_slbl, [0.0, 0.0])
+                    _dexp_acc[_slbl][0] += _et
+                    _exp_sites_m.add(_slbl)
+                for _p, _v in _ex.items():
+                    if isinstance(_v, dict) and isinstance(_v.get("_total"), (int, float)):
+                        _exp_prod_t[_p] = _exp_prod_t.get(_p, 0.0) + _v["_total"]
+                # Débit / CES par broyeur (A & B Site 1, Mills Site 2)
+                # production broyeur ≈ débit_broyeur × temps_broyeur ; pondération débit = temps
+                _deb_b = _prod.get("debit_broyeur") or {}
+                _tps_b = _prod.get("temps_broyage") or {}
+                _ces_bm = _prod.get("ces_mills") or {}
+                for _p, _dv in _deb_b.items():
+                    if _p == "Total" or not isinstance(_dv, dict):
+                        continue
+                    _tv = _tps_b.get(_p) or {}
+                    _cv = _ces_bm.get(_p) or {}
+                    for _br_l in (("A", "B") if _slbl == "SITE 1" else ("Mills",)):
+                        _dd = _dv.get(_br_l)
+                        _tt = (_tv.get(_br_l) if isinstance(_tv, dict) else None) or 0
+                        if not isinstance(_dd, (int, float)) or not _dd or not _tt:
+                            continue
+                        _blbl = (f"Broyeur {_br_l} (Site 1)" if _slbl == "SITE 1"
+                                 else "Broyeur C (Site 2)")
+                        _deb_num[_blbl] = _deb_num.get(_blbl, 0.0) + _dd * _tt
+                        _deb_den[_blbl] = _deb_den.get(_blbl, 0.0) + _tt
+                        _pb2 = _dd * _tt
+                        _broy_prod_t[_blbl] = _broy_prod_t.get(_blbl, 0.0) + _pb2
+                        _cc = (_cv.get(_br_l) if isinstance(_cv, dict) else None)
+                        if isinstance(_cc, (int, float)) and _cc:
+                            _broy_kwh_t[_blbl] = _broy_kwh_t.get(_blbl, 0.0) + _cc * _pb2
+                # K/C par produit (qualité RPJ, pondéré par la production du produit)
+                _qual = _sd.get("quality") or {}
+                for _bq, _bv in _qual.items():
+                    if not isinstance(_bv, dict):
+                        continue
+                    for _qp, _qv in _bv.items():
+                        if not isinstance(_qv, dict):
+                            continue
+                        _ks = _qv.get("k_c")
+                        try:
+                            _kcq = float(str(_ks).replace("%", "").replace(",", ".").strip()) if _ks is not None else None
+                        except (ValueError, TypeError):
+                            _kcq = None
+                        if _kcq is None:
+                            continue
+                        if _kcq <= 1.5:
+                            _kcq *= 100.0
+                        if not (40 <= _kcq <= 100):
+                            continue
+                        _pn = _normalize_daily_product(str(_qp).split(" (")[0])
+                        _pv = _tp.get(_pn)
+                        _pv = (_pv.get("Mills") if isinstance(_pv, dict) else _pv) or 0
+                        if _pv:
+                            _kc_wsum[_pn] = _kc_wsum.get(_pn, 0.0) + (_kcq / 100.0) * _pv
+                            _kc_w[_pn] = _kc_w.get(_pn, 0.0) + _pv
+        for _slbl in _exp_sites_m:
+            _dexp_acc[_slbl][1] += _days_s(_mk)
+
+    if _rpj_strat_ms:
+        _deb_by_broy = {_l: (_deb_num[_l] / _deb_den[_l] if _deb_den[_l] else 0) for _l in _deb_num}
+        _dexp_by_site = {_s: (_v[0] / _v[1] if _v[1] else 0) for _s, _v in _dexp_acc.items()}
+
+    _days_broy = sum(_days_s(_k) for _k in _split_months
+                     if _k in BD_BROYEUR_MONTHLY or _k in _rpj_strat_ms)
 
     # KPI par produit : coûts réels, mois à données réelles uniquement
     try:
@@ -30972,6 +31411,8 @@ def build_historical_report_html(tf_type, year, month, hist, model, comparison, 
     _ec_prod_cls = "tr-high" if ecart_prod >= 0 else "tr-low"
     html_parts.append('<div class="ibid-sub">')
     html_parts.append('<h3>b · Production, Expédition et Maintenance</h3>')
+    if _rpj_src_note:
+        html_parts.append(_rpj_src_note)
     html_parts.append('<div class="kpi-grid">')
     html_parts.append(f"<div class='kpi-box'><div class='kpi-val'>{format_tonnes(hist_prod)}</div><div class='kpi-lbl'>Production</div><div class='kpi-sub'>Modèle: {format_tonnes(model_prod)}</div>{_html_prod_split}{_info_production}</div>")
     html_parts.append(f"<div class='kpi-box'><div class='kpi-val'>{format_tonnes(hist_exp)}</div><div class='kpi-lbl'>Expédition</div><div class='kpi-sub'>Écart Exp/Prod: <span class='{_ec_prod_cls}'>{ecart_prod:+.1f}%</span></div>{_html_exp_split}{_info_expedition}</div>")
@@ -31002,6 +31443,8 @@ def build_historical_report_html(tf_type, year, month, hist, model, comparison, 
     _tc_col = "#ef4444" if taux_casse > 0.5 else "#F58220"
     html_parts.append('<div class="ibid-sub">')
     html_parts.append('<h3>c · Process Control</h3>')
+    if _rpj_src_note:
+        html_parts.append(_rpj_src_note)
     html_parts.append('<div class="kpi-grid">')
     html_parts.append(f"<div class='kpi-box'><div class='kpi-val'>{_deb_r:,.1f} t/h</div><div class='kpi-lbl'>Débit Broyeur</div><div class='kpi-sub'>Moy. pondérée par les tonnes</div>{_html_broyt_split}{_info_debit_broyeur}</div>")
     html_parts.append(f"<div class='kpi-box'><div class='kpi-val'>{_dexp_r:,.0f} t/j</div><div class='kpi-lbl'>Débit Expédition</div><div class='kpi-sub'>{_exp_r/1e3:,.0f} kt · base jours calendaires</div>{_html_dexp_split}{_info_debit_exp}</div>")
@@ -31565,8 +32008,9 @@ def build_historical_report_html(tf_type, year, month, hist, model, comparison, 
         
     html_parts.append('<h3>b · Production et Expédition</h3>')
     # Chart 8: Production vs Expédition mensuelle
+    # (rapports mensuels : on privilégie la vue journalière/hebdo — branche elif ci-dessous)
 
-    if hist.get("production_monthly") and hist.get("expedition_monthly"):
+    if hist.get("production_monthly") and hist.get("expedition_monthly") and tf_type != "month":
 
         prod_months = []
 
@@ -31643,11 +32087,20 @@ def build_historical_report_html(tf_type, year, month, hist, model, comparison, 
                     if not isinstance(_sd, dict):
                         continue
                     _tp = (_sd.get("production") or {}).get("total_production") or {}
-                    for _pv in _tp.values():
-                        if isinstance(_pv, dict):
-                            _dp += sum(v for v in _pv.values() if isinstance(v, (int, float)))
-                        elif isinstance(_pv, (int, float)):
-                            _dp += _pv
+                    _tot = _tp.get("Total")
+                    if isinstance(_tot, dict):
+                        _pj = _tot.get("Mills")
+                    elif isinstance(_tot, (int, float)):
+                        _pj = _tot
+                    else:
+                        _pj = None
+                    if _pj is None:
+                        _pj = sum((v or {}).get("Mills", 0) or 0 for _k, v in _tp.items()
+                                  if _k != "Total" and isinstance(v, dict))
+                    if not _pj:
+                        _pj = sum(v for _k, v in _tp.items()
+                                  if _k != "Total" and isinstance(v, (int, float)))
+                    _dp += _pj or 0
                     _ed = _sd.get("expedition") or {}
                     _de += _ed.get("total_jour") or sum(
                         v.get("_total", 0) for v in _ed.values() if isinstance(v, dict))
@@ -31730,6 +32183,15 @@ def build_historical_report_html(tf_type, year, month, hist, model, comparison, 
             html_parts.append('<div class="chart-container">')
             html_parts.append(fig8b.to_html(full_html=False, include_plotlyjs=False, config={"responsive": False}))
             html_parts.append('</div>')
+
+    # ── Synthèse WhatsApp (dernier jour / dernière semaine / MTD) — rapports mensuels ──
+    if tf_type == "month":
+        try:
+            _wa_syn = _whatsapp_synthesis_html(year, month)
+            if _wa_syn:
+                html_parts.append(_wa_syn)
+        except Exception:
+            pass
 
     html_parts.append('<h3>c · Process Control</h3>')
     if _kc_series:
@@ -32098,6 +32560,105 @@ def build_historical_report_html(tf_type, year, month, hist, model, comparison, 
     _tgt_flux = {_fk: _fv * 0.95 for _fk, _fv in _ser_flux_net.items()}
     _bd_flux = {"n": [(_st, _sser, None) for _st, _sser in sorted(_flux_site_series.items())], "b": []}
 
+    # ── Fallback RPJ/KPI/Hebdo : mois absents des bases mensuelles (ex. à partir d'oct. 2026) ──
+    # Même logique que les sections 1.b/1.c : agrégation de DAILY_DATA via _daily_month_agg.
+    try:
+        _fb_prod, _fb_exp, _fb_deb, _fb_dexp, _fb_trg, _fb_kb, _fb_clk = {}, {}, {}, {}, {}, {}, {}
+        _fb_tgt_deb, _fb_tgt_kwh, _fb_tgt_clk = {}, {}, {}
+        for _mk in sorted({d[:7] for d in DAILY_DATA if isinstance(d, str) and len(d) >= 7}):
+            _yy, _mm = int(_mk[:4]), int(_mk[5:7])
+            _ag = _daily_month_agg(_yy, _mm)
+            if not _ag or not _ag.get("prod"):
+                continue
+            _djm = _cal.monthrange(_yy, _mm)[1]
+            if _mk == _now_key_t:
+                _djm = max(datetime.now().day, 1)
+            _fb_prod[_mk] = _ag["prod"]
+            if _ag["exp"]:
+                _fb_exp[_mk] = _ag["exp"]
+                _fb_dexp[_mk] = _ag["exp"] / _djm
+            if _cap_tot_r:
+                _fb_trg[_mk] = _ag["prod"] / (_cap_tot_r * _djm / 365) * 100
+            # Couverture des champs optionnels (évite des ratios absurdes sur mois partiels)
+            _w1 = _w2 = _tc = 0.0
+            _nd_p = _nc_ces = _nc_deb = _nc_mp = 0
+            for _dk2, _sites2 in DAILY_DATA.items():
+                if not str(_dk2).startswith(_mk) or not isinstance(_sites2, dict):
+                    continue
+                _hp = _hc = _hd = _hm = False
+                for _sn2, _sd2 in _sites2.items():
+                    if not isinstance(_sd2, dict):
+                        continue
+                    _tp2 = ((_sd2.get("production") or {}).get("total_production") or {})
+                    _ptot = 0.0
+                    for _p2, _v2 in _tp2.items():
+                        if _p2 == "Total":
+                            continue
+                        if isinstance(_v2, dict):
+                            _pv2 = _v2.get("Mills") or 0
+                        elif isinstance(_v2, (int, float)):
+                            _pv2 = _v2
+                        else:
+                            _pv2 = 0
+                        _ptot += _pv2
+                        _tc += KC_RATIOS.get(_p2, 0) * _pv2
+                    if _ptot:
+                        _hp = True
+                    _tm2 = _sd2.get("total_matieres") or {}
+                    if _tm2.get("ces"):
+                        _hc = True
+                    if _tm2.get("debit") and _tm2.get("temps"):
+                        _hd = True
+                    if _sd2.get("matieres_premieres"):
+                        _hm = True
+                    if "1" in str(_sn2):
+                        _w1 += _ptot
+                    else:
+                        _w2 += _ptot
+                if _hp:
+                    _nd_p += 1
+                    _nc_ces += 1 if _hc else 0
+                    _nc_deb += 1 if _hd else 0
+                    _nc_mp += 1 if _hm else 0
+            # Seuil de couverture 50 % des jours produits pour les indicateurs ratio
+            _cov_ok = lambda _n: _nd_p > 0 and _n >= 0.5 * _nd_p
+            if _ag["kwh"] and _ag["prod"] and _cov_ok(_nc_ces):
+                _fb_kb[_mk] = _ag["kwh"] / _ag["prod"]
+            if _ag["debit_wsum"] and _ag["temps"] and _cov_ok(_nc_deb):
+                _fb_deb[_mk] = _ag["debit_wsum"] / _ag["temps"]
+            if _ag["clinker"] and _cov_ok(_nc_mp):
+                _fb_clk[_mk] = _ag["clinker"]
+            _wt = _w1 + _w2
+            if _wt > 0:
+                _fb_tgt_deb[_mk] = (75.0 * _w1 + 150.0 * _w2) / _wt
+                _fb_tgt_kwh[_mk] = (35.0 * _w1 + 30.0 * _w2) / _wt
+            if _tc > 0:
+                _fb_tgt_clk[_mk] = _tc
+        # Fusion : les bases mensuelles priment, le repli RPJ complète
+        _ser_prod_m = {**_fb_prod, **{k: sum(sv for pv in v.values() for sv in pv.values())
+                                      for k, v in BD_BROYEUR_PRODUCT_MONTHLY.items()}}
+        _ser_exp_m = {**_fb_exp, **_ser_exp_real}
+        _ser_deb_m = {**_fb_deb, **_ser_deb}
+        _ser_dexp_m = {**_fb_dexp, **_ser_dexp}
+        _ser_trg_m = {**_fb_trg, **_ser_trg}
+        _ser_kb_m = {**_fb_kb, **_ser_kb_t}
+        _ser_clk_m = {**_fb_clk, **{k: v.get("Clinker", 0) for k, v in BD_CONSO_MATIERES_MONTHLY.items()}}
+        _tgt_deb = {**_fb_tgt_deb, **_tgt_deb}
+        _tgt_kwh = {**_fb_tgt_kwh, **_tgt_kwh}
+        _tgt_clink = {**_fb_tgt_clk, **_tgt_clink}
+        for _mk in _fb_trg:
+            _tgt_trg.setdefault(_mk, _trg_tgt)
+        # Mois couverts par le seul repli RPJ (pour la note de source sous le tableau)
+        _bd_cov = set(BD_BROYEUR_MONTHLY) | set(BD_BROYEUR_PRODUCT_MONTHLY)
+        _fb_only = [m for m in _fb_prod if m not in _bd_cov]
+    except Exception:
+        _ser_prod_m = {k: sum(sv for pv in v.values() for sv in pv.values())
+                       for k, v in BD_BROYEUR_PRODUCT_MONTHLY.items()}
+        _ser_exp_m, _ser_deb_m, _ser_dexp_m = _ser_exp_real, _ser_deb, _ser_dexp
+        _ser_trg_m, _ser_kb_m = _ser_trg, _ser_kb_t
+        _ser_clk_m = {k: v.get("Clinker", 0) for k, v in BD_CONSO_MATIERES_MONTHLY.items()}
+        _fb_only = []
+
     _bd_map = {
         "Production": _bd_prod,
         "Expédition": _bd_exp,
@@ -32114,14 +32675,13 @@ def build_historical_report_html(tf_type, year, month, hist, model, comparison, 
         ("Marge EBITDA", {k: (v.get("ebitda_reel", 0) / v.get("ca_reel", 0) * 100 if v.get("ca_reel") else 0)
                           for k, v in HISTORICAL_FINANCIAL_DATA.items()}, True, False, _tgt_mg),
         ("Flux Net Trésorerie ⚠️ fictif", _ser_flux_net, False, False, _tgt_flux),
-        ("Production", {k: sum(sv for pv in v.values() for sv in pv.values())
-                        for k, v in BD_BROYEUR_PRODUCT_MONTHLY.items()}, False, False, _ser_exp_real),
-        ("Expédition", _ser_exp_real, False, False, None),
-        ("Débit Broyeur (t/h)", _ser_deb, False, False, _tgt_deb),
-        ("Débit Expédition (t/j)", _ser_dexp, False, False, None),
-        ("Conso Clinker (t)", {k: v.get("Clinker", 0) for k, v in BD_CONSO_MATIERES_MONTHLY.items()}, False, True, _tgt_clink),
-        ("TRG / Capacité (%)", _ser_trg, True, False, _tgt_trg),
-        ("CES Broyeur (kWh/t)", _ser_kb_t, False, True, _tgt_kwh),
+        ("Production", _ser_prod_m, False, False, _ser_exp_m),
+        ("Expédition", _ser_exp_m, False, False, None),
+        ("Débit Broyeur (t/h)", _ser_deb_m, False, False, _tgt_deb),
+        ("Débit Expédition (t/j)", _ser_dexp_m, False, False, None),
+        ("Conso Clinker (t)", _ser_clk_m, False, True, _tgt_clink),
+        ("TRG / Capacité (%)", _ser_trg_m, True, False, _tgt_trg),
+        ("CES Broyeur (kWh/t)", _ser_kb_m, False, True, _tgt_kwh),
         ("CES Expédition (kWh/t)", _ser_ke_t, False, True, None),
     ]
 
@@ -32239,8 +32799,15 @@ def build_historical_report_html(tf_type, year, month, hist, model, comparison, 
                       f"<td style='{_tdc} text-align:center;'>{_fmt_var(_v2, _pp, _inv)}{_g2}</td>"
                       f"<td style='{_tdc} text-align:center;'>{_fmt_var(_tv, _pp, _inv)}{_gt}</td></tr>")
 
+        _note3a = ""
+        if any(m.startswith(f"{year}-") for m in _fb_only):
+            _note3a = ("<div style='font-size:0.75rem;color:#F58220;margin:6px 0 2px;'>⚠️ Certains mois sans base mensuelle "
+                       "(oct.–déc. 2026) — indicateurs opérationnels agrégés des RPJ journaliers, KPI Journaliers Groupe "
+                       "et rapports hebdomadaires.</div>")
+
         html_parts.append(f"""
         <h3 style='margin-top:18px;'>📊 Écarts — Cumul Année vs N-1, vs N-2 (mêmes mois) et vs Budget/Cible</h3>
+        {_note3a}
         <table style='width:100%; border-collapse:collapse; font-size:0.85rem; color:#E6E9ED;'>
             <thead><tr style='border-bottom:2px solid #F58220; color:#F58220; text-align:left;'>
                 <th style='padding:8px;'>Indicateur</th>
@@ -32315,8 +32882,15 @@ def build_historical_report_html(tf_type, year, month, hist, model, comparison, 
                       f"<td style='{_tdc} text-align:center;'>{_fmt_var(_dy, _pp, _inv)}{_gy}</td>"
                       f"<td style='{_tdc} text-align:center;'>{_fmt_var(_dt, _pp, _inv)}{_gt}</td></tr>")
 
+        _note3a = ""
+        if _cur_key in _fb_only:
+            _note3a = ("<div style='font-size:0.75rem;color:#F58220;margin:6px 0 2px;'>⚠️ Bases mensuelles indisponibles "
+                       "pour ce mois — indicateurs opérationnels agrégés des RPJ journaliers, KPI Journaliers Groupe "
+                       "et rapports hebdomadaires.</div>")
+
         html_parts.append(f"""
         <h3 style='margin-top:18px;'>📊 Écarts — {MONTHS[month-1]} {year} vs M-1 et vs {MONTHS[month-1]} {year-1}</h3>
+        {_note3a}
         <table style='width:100%; border-collapse:collapse; font-size:0.85rem; color:#E6E9ED;'>
             <thead><tr style='border-bottom:2px solid #F58220; color:#F58220; text-align:left;'>
                 <th style='padding:8px;'>Indicateur</th>
@@ -32412,8 +32986,15 @@ def build_historical_report_html(tf_type, year, month, hist, model, comparison, 
 
         _periode_lbl = f"S{month} {year}" if tf_type == "semester" else f"T{month} {year}"
 
+        _note3a = ""
+        if any(m in _pm_keys for m in _fb_only):
+            _note3a = ("<div style='font-size:0.75rem;color:#F58220;margin:6px 0 2px;'>⚠️ Certains mois sans base mensuelle "
+                       "— indicateurs opérationnels agrégés des RPJ journaliers, KPI Journaliers Groupe "
+                       "et rapports hebdomadaires.</div>")
+
         html_parts.append(f"""
         <h3 style='margin-top:18px;'>📊 Écarts — {_periode_lbl} vs même période N-1 et N-2</h3>
+        {_note3a}
         <table style='width:100%; border-collapse:collapse; font-size:0.85rem; color:#E6E9ED;'>
             <thead><tr style='border-bottom:2px solid #F58220; color:#F58220; text-align:left;'>
                 <th style='padding:8px;'>Indicateur</th>
