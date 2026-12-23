@@ -12586,7 +12586,7 @@ def _render_single_qc_chart(df, metric_key, metric_label, unit, norm_min=None, n
 # ENHANCED RENDER FUNCTION FOR DONNÉES HISTORIQUES
 # ============================================================
 
-@st.dialog("📊 Rapport Historique des Performance")
+@st.dialog("📊 Rapport Historique de Performances - SCCI")
 def _login_report_dialog():
     """Prompt post-connexion : choix d'un rapport à générer automatiquement."""
     _today = datetime.now()
